@@ -105,8 +105,14 @@ def scrape_dataset(
     species_list: list[Species] | None = None,
     cfg: config.PipelineConfig = config.DEFAULT_CONFIG,
     raw_dir: Path = config.RAW_IMAGES_DIR,
+    source: str = "inat",
 ) -> dict[str, int]:
     """Descarga y cura imagenes para todas las especies.
+
+    Args:
+        source: ``"inat"`` (recomendado) descarga fotos verificadas del taxon
+            exacto desde iNaturalist; ``"bing"`` usa ``bing-image-downloader``
+            (mas ruidoso y menos fiable).
 
     Devuelve un diccionario ``{species_key: numero_de_imagenes_validas}``.
     """
@@ -114,25 +120,51 @@ def scrape_dataset(
     raw_dir.mkdir(parents=True, exist_ok=True)
     summary: dict[str, int] = {}
 
+    taxon_ids: dict[str, int] = {}
+    if source == "inat":
+        from . import species_registry
+
+        taxon_ids = species_registry.load_taxon_ids()
+        if not taxon_ids:
+            print("[scraper] No hay catalogo de iNaturalist con taxon_id; "
+                  "cambia a --source bing o ejecuta 'discover' primero.")
+            logger.warning("Sin taxon_ids en el catalogo; no se puede usar source=inat")
+
     logger.info(
-        "Inicio de web scraping: %d especies, %d imagenes objetivo por especie",
-        len(species_list),
-        cfg.images_per_species,
+        "Inicio de recoleccion (source=%s): %d especies, %d imagenes objetivo/especie",
+        source, len(species_list), cfg.images_per_species,
     )
 
     for species in species_list:
-        print(f"[scraper] Descargando '{species.common_name}' ({species.query}) ...")
-        logger.info(
-            'Descargando especie "%s" (query="%s")', species.key, species.query
-        )
+        target = raw_dir / species.key
         try:
-            target = _download_species(
-                species,
-                limit=cfg.images_per_species,
-                out_dir=raw_dir,
-                timeout=cfg.scraper_timeout,
-                adult_filter=cfg.scraper_adult_filter,
-            )
+            if source == "inat":
+                tid = taxon_ids.get(species.key)
+                if tid is None:
+                    raise RuntimeError("especie sin taxon_id en el catalogo")
+                print(f"[scraper] iNaturalist '{species.common_name}' "
+                      f"(taxon {tid}) ...")
+                logger.info('Descargando "%s" desde iNaturalist (taxon=%d)',
+                            species.key, tid)
+                species_registry.download_species_images(
+                    taxon_id=tid,
+                    count=cfg.images_per_species,
+                    target_dir=target,
+                    key=species.key,
+                    timeout=cfg.scraper_timeout,
+                )
+            else:
+                print(f"[scraper] Bing '{species.common_name}' "
+                      f"({species.query}) ...")
+                logger.info('Descargando "%s" desde Bing (query="%s")',
+                            species.key, species.query)
+                target = _download_species(
+                    species,
+                    limit=cfg.images_per_species,
+                    out_dir=raw_dir,
+                    timeout=cfg.scraper_timeout,
+                    adult_filter=cfg.scraper_adult_filter,
+                )
         except Exception as exc:  # noqa: BLE001 - la red puede fallar
             print(f"[scraper]   ! Error al descargar {species.key}: {exc}")
             logger.error('Fallo la descarga de "%s": %s', species.key, exc)
@@ -143,9 +175,7 @@ def scrape_dataset(
         print(f"[scraper]   -> {valid} validas, {purged} purgadas")
         logger.info(
             'Especie "%s": %d imagenes validas, %d purgadas (corruptas/invalidas)',
-            species.key,
-            valid,
-            purged,
+            species.key, valid, purged,
         )
         if valid == 0:
             logger.warning('La especie "%s" no obtuvo imagenes validas', species.key)
@@ -153,5 +183,5 @@ def scrape_dataset(
 
     total = sum(summary.values())
     print(f"[scraper] Total de imagenes validas: {total}")
-    logger.info("Web scraping finalizado: %d imagenes validas en total", total)
+    logger.info("Recoleccion finalizada: %d imagenes validas en total", total)
     return summary
