@@ -58,3 +58,220 @@ FileNotFoundError: No existe la imagen: outputs/no_existe.jpg
 2026-07-18 16:40:27 — [WARNING] Especie "pavo_ocelado" sin registro en la base de datos -> regla estricta: "No hay registro de toxicidad hacia caninos"
 2026-07-18 16:40:27 — [WARNING] Especie "coati" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
 2026-07-18 16:40:27 — [INFO] Comando 'info' finalizado correctamente
+2026-07-29 04:00:03 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:00:03 — [INFO] Ejecutando comando 'discover'
+2026-07-29 04:00:03 — [INFO] Descubriendo Top-50 especies (place_id=67478) en iNaturalist
+2026-07-29 04:00:04 — [INFO] Descubiertas 50 especies
+2026-07-29 04:00:04 — [INFO] Catalogo de 50 especies guardado en '/workspace/data/species_catalog.json'
+2026-07-29 04:00:04 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:00:04 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 49 placeholders (regla estricta)
+2026-07-29 04:00:04 — [INFO] Comando 'discover' finalizado correctamente
+2026-07-29 04:00:12 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:00:12 — [INFO] Ejecutando comando 'info'
+2026-07-29 04:00:12 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:00:12 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 49 placeholders (regla estricta)
+2026-07-29 04:00:12 — [WARNING] Especie "momoto_cejas_azules" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "flamenco_americano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "paloma_alas_blancas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "zanate_mexicano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "centzontle_tropical" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "gaviota_reidora" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "luisito_comun" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "chara_yucateca" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "carpintero_cheje" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "pelicano_cafe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garrapatero_pijuy" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "bienteveo_comun" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tortolita_canela" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "calandria_dorso_negro_mayor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "mirlo_cafe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "sapo_costero" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "zopilote_comun" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "colibri_canelo" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "abaniquillo_pardo_del_caribe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "calandria_dorso_negro_menor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "colorin_azul" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "abeja_melifera_europea" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "cormoran_orejon" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "perlita_azulgris" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "fragata_tijereta" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "aguililla_caminera" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tecolote_bajeno" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "cabezon_degollado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_blanca" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "cocodrilo_de_pantano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "besucona_asiatica" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tordo_cantor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "vireo_ojos_blancos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garcita_verde" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "saltador_gris_mesoamericano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_rojiza" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "chachalaca_oriental" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "chara_verde" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "calandria_dorso_naranja" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "piranga_roja" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "jacana_nortena" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "lagartija_espinosa_de_puntos_amarillos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "monjita_americana" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_tricolor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tordo_ojos_rojos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "mazacuata" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "loro_frente_blanca" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_dedos_dorados" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "perico_pecho_sucio" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "momoto_cejas_azules" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "flamenco_americano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "paloma_alas_blancas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "zanate_mexicano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "centzontle_tropical" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "gaviota_reidora" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "luisito_comun" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "chara_yucateca" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "carpintero_cheje" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "pelicano_cafe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garrapatero_pijuy" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "bienteveo_comun" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tortolita_canela" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "calandria_dorso_negro_mayor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "mirlo_cafe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "sapo_costero" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "zopilote_comun" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "colibri_canelo" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "abaniquillo_pardo_del_caribe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "calandria_dorso_negro_menor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "colorin_azul" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "abeja_melifera_europea" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "cormoran_orejon" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "perlita_azulgris" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "fragata_tijereta" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "aguililla_caminera" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tecolote_bajeno" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "cabezon_degollado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_blanca" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "cocodrilo_de_pantano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "besucona_asiatica" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tordo_cantor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "vireo_ojos_blancos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garcita_verde" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "saltador_gris_mesoamericano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_rojiza" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "chachalaca_oriental" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "chara_verde" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "calandria_dorso_naranja" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "piranga_roja" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "jacana_nortena" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "lagartija_espinosa_de_puntos_amarillos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "monjita_americana" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_tricolor" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "tordo_ojos_rojos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "mazacuata" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "loro_frente_blanca" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "garza_dedos_dorados" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [WARNING] Especie "perico_pecho_sucio" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:00:12 — [INFO] Comando 'info' finalizado correctamente
+2026-07-29 04:03:06 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:03:06 — [INFO] Ejecutando comando 'discover'
+2026-07-29 04:03:06 — [INFO] Descubriendo Top-5 especies (place_id=67478) en iNaturalist
+2026-07-29 04:03:07 — [INFO] Descubiertas 5 especies
+2026-07-29 04:03:07 — [INFO] Catalogo de 5 especies guardado en '/workspace/data/species_catalog.json'
+2026-07-29 04:03:07 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:03:07 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:03:07 — [INFO] Comando 'discover' finalizado correctamente
+2026-07-29 04:03:07 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:03:07 — [INFO] Ejecutando comando 'scrape'
+2026-07-29 04:03:07 — [INFO] Inicio de recoleccion (source=inat): 5 especies, 18 imagenes objetivo/especie
+2026-07-29 04:03:07 — [INFO] Descargando "iguana_negra_de_cola_espinosa" desde iNaturalist (taxon=35303)
+2026-07-29 04:03:10 — [INFO] Especie "iguana_negra_de_cola_espinosa": 18 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-29 04:03:10 — [INFO] Descargando "momoto_cejas_azules" desde iNaturalist (taxon=2168)
+2026-07-29 04:03:14 — [INFO] Especie "momoto_cejas_azules": 18 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-29 04:03:14 — [INFO] Descargando "flamenco_americano" desde iNaturalist (taxon=4257)
+2026-07-29 04:03:17 — [INFO] Especie "flamenco_americano": 18 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-29 04:03:17 — [INFO] Descargando "paloma_alas_blancas" desde iNaturalist (taxon=3460)
+2026-07-29 04:03:21 — [INFO] Especie "paloma_alas_blancas": 18 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-29 04:03:21 — [INFO] Descargando "zanate_mexicano" desde iNaturalist (taxon=9607)
+2026-07-29 04:03:24 — [INFO] Especie "zanate_mexicano": 18 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-29 04:03:24 — [INFO] Recoleccion finalizada: 90 imagenes validas en total
+2026-07-29 04:03:24 — [INFO] Comando 'scrape' finalizado correctamente
+2026-07-29 04:03:36 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:03:36 — [INFO] Ejecutando comando 'dataset'
+2026-07-29 04:03:36 — [INFO] Construccion de dataset iniciada (raw=/workspace/data/raw)
+2026-07-29 04:03:39 — [INFO] Auto-etiquetado habilitado con modelo base 'yolov8n.pt'
+2026-07-29 04:03:45 — [INFO] Dataset construido: 75 train / 15 val, 5 clases -> /workspace/data/dataset/yucatan.yaml
+2026-07-29 04:03:45 — [INFO] Comando 'dataset' finalizado correctamente
+2026-07-29 04:03:45 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:03:45 — [INFO] Ejecutando comando 'train'
+2026-07-29 04:03:46 — [INFO] Inicio de fine-tuning: modelo base='yolov8n.pt', device=cpu, epochs=25, imgsz=320, batch=16
+2026-07-29 04:04:51 — [INFO] Fine-tuning finalizado. Mejor modelo copiado a '/workspace/models/yucatan_best.pt'
+2026-07-29 04:04:51 — [INFO] Comando 'train' finalizado correctamente
+2026-07-29 04:04:58 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:04:58 — [INFO] Ejecutando comando 'detect'
+2026-07-29 04:04:58 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:04:58 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:04:58 — [INFO] Analisis de imagen iniciado: "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0000.jpg"
+2026-07-29 04:04:59 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-29 04:05:00 — [WARNING] No se detectaron animales en "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0000.jpg"
+2026-07-29 04:05:00 — [INFO] Imagen anotada exportada en "/workspace/outputs/iguana_negra_de_cola_espinosa_0000_analizado.jpg"
+2026-07-29 04:05:00 — [INFO] Comando 'detect' finalizado correctamente
+2026-07-29 04:05:08 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:05:08 — [INFO] Ejecutando comando 'detect'
+2026-07-29 04:05:08 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:05:08 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:05:08 — [INFO] Analisis de imagen iniciado: "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0000.jpg"
+2026-07-29 04:05:09 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-29 04:05:09 — [INFO] Deteccion: iguana_negra_de_cola_espinosa (12.4%) | riesgo=BAJO | bbox=(153,78,500,329)
+2026-07-29 04:05:09 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0000.jpg"
+2026-07-29 04:05:09 — [INFO] Imagen anotada exportada en "/workspace/outputs/iguana_negra_de_cola_espinosa_0000_analizado.jpg"
+2026-07-29 04:05:09 — [INFO] Comando 'detect' finalizado correctamente
+2026-07-29 04:05:10 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:05:10 — [INFO] Ejecutando comando 'detect'
+2026-07-29 04:05:10 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:05:10 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:05:10 — [INFO] Analisis de imagen iniciado: "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0001.jpg"
+2026-07-29 04:05:11 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-29 04:05:12 — [INFO] Deteccion: iguana_negra_de_cola_espinosa (60.5%) | riesgo=BAJO | bbox=(114,93,424,255)
+2026-07-29 04:05:12 — [INFO] Deteccion: iguana_negra_de_cola_espinosa (10.5%) | riesgo=BAJO | bbox=(109,29,500,333)
+2026-07-29 04:05:12 — [INFO] Analisis completado: 2 animal(es) detectado(s) en "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0001.jpg"
+2026-07-29 04:05:12 — [INFO] Imagen anotada exportada en "/workspace/outputs/iguana_negra_de_cola_espinosa_0001_analizado.jpg"
+2026-07-29 04:05:12 — [INFO] Comando 'detect' finalizado correctamente
+2026-07-29 04:05:12 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:05:12 — [INFO] Ejecutando comando 'detect'
+2026-07-29 04:05:12 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:05:12 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:05:12 — [INFO] Analisis de imagen iniciado: "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0002.jpg"
+2026-07-29 04:05:13 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-29 04:05:14 — [INFO] Deteccion: iguana_negra_de_cola_espinosa (88.0%) | riesgo=BAJO | bbox=(0,29,323,500)
+2026-07-29 04:05:14 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "data/raw/iguana_negra_de_cola_espinosa/iguana_negra_de_cola_espinosa_0002.jpg"
+2026-07-29 04:05:14 — [INFO] Imagen anotada exportada en "/workspace/outputs/iguana_negra_de_cola_espinosa_0002_analizado.jpg"
+2026-07-29 04:05:14 — [INFO] Comando 'detect' finalizado correctamente
+2026-07-29 04:05:14 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:05:14 — [INFO] Ejecutando comando 'detect'
+2026-07-29 04:05:14 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:05:14 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:05:14 — [INFO] Analisis de imagen iniciado: "data/raw/flamenco_americano/flamenco_americano_0000.jpg"
+2026-07-29 04:05:15 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-29 04:05:16 — [WARNING] Especie "flamenco_americano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:05:16 — [INFO] Deteccion: flamenco_americano (75.9%) | riesgo=DESCONOCIDO | bbox=(102,48,314,273)
+2026-07-29 04:05:16 — [WARNING] Especie "flamenco_americano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:05:16 — [INFO] Deteccion: flamenco_americano (64.4%) | riesgo=DESCONOCIDO | bbox=(195,52,460,292)
+2026-07-29 04:05:16 — [INFO] Analisis completado: 2 animal(es) detectado(s) en "data/raw/flamenco_americano/flamenco_americano_0000.jpg"
+2026-07-29 04:05:16 — [INFO] Imagen anotada exportada en "/workspace/outputs/flamenco_americano_0000_analizado.jpg"
+2026-07-29 04:05:16 — [INFO] Comando 'detect' finalizado correctamente
+2026-07-29 04:05:17 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:05:17 — [INFO] Ejecutando comando 'detect'
+2026-07-29 04:05:17 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:05:17 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 4 placeholders (regla estricta)
+2026-07-29 04:05:17 — [INFO] Analisis de imagen iniciado: "data/raw/flamenco_americano/flamenco_americano_0001.jpg"
+2026-07-29 04:05:18 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-29 04:05:18 — [WARNING] Especie "flamenco_americano" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-29 04:05:18 — [INFO] Deteccion: flamenco_americano (64.9%) | riesgo=DESCONOCIDO | bbox=(76,57,435,245)
+2026-07-29 04:05:18 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "data/raw/flamenco_americano/flamenco_americano_0001.jpg"
+2026-07-29 04:05:18 — [INFO] Imagen anotada exportada en "/workspace/outputs/flamenco_americano_0001_analizado.jpg"
+2026-07-29 04:05:18 — [INFO] Comando 'detect' finalizado correctamente
+2026-07-29 04:06:50 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-29 04:06:50 — [INFO] Ejecutando comando 'discover'
+2026-07-29 04:06:50 — [INFO] Descubriendo Top-50 especies (place_id=67478) en iNaturalist
+2026-07-29 04:06:51 — [INFO] Descubiertas 50 especies
+2026-07-29 04:06:51 — [INFO] Catalogo de 50 especies guardado en '/workspace/data/species_catalog.json'
+2026-07-29 04:06:51 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-29 04:06:51 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 49 placeholders (regla estricta)
+2026-07-29 04:06:51 — [INFO] Comando 'discover' finalizado correctamente
