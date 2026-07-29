@@ -58,13 +58,33 @@ def cmd_initdb(args: argparse.Namespace) -> None:
 
 def cmd_info(args: argparse.Namespace) -> None:
     database.init_db(seed=True)
-    print("Catalogo de especies:")
+    print(f"Catalogo de especies ACTIVO ({len(config.SPECIES)} especies):")
     for s in config.SPECIES:
         rec = database.describe_toxicity(s.key)
         flag = "OK " if rec["has_info"] else "!! "
-        print(f"  [{flag}] {s.key:<20} {s.common_name:<26} riesgo={rec['risk_level']}")
-    print("\nLeyenda: '!!' -> aplica la regla estricta "
+        print(f"  [{flag}] {s.key:<28} {s.common_name:<30} riesgo={rec['risk_level']}")
+    con_info = sum(1 for s in config.SPECIES if database.describe_toxicity(s.key)["has_info"])
+    print(f"\nCon ficha veterinaria: {con_info} | Sin ficha (regla estricta): "
+          f"{len(config.SPECIES) - con_info}")
+    print("Leyenda: '!!' -> aplica la regla estricta "
           f"('{database.NO_RECORD_MESSAGE}').")
+
+
+def cmd_discover(args: argparse.Namespace) -> None:
+    from . import species_registry
+
+    config.ensure_dirs()
+    place_id = None if args.place_id == 0 else args.place_id
+    species_registry.register(
+        place=args.place,
+        place_id=place_id,
+        top=args.top,
+        locale=args.locale,
+    )
+    # Sembrar la base de datos con el nuevo catalogo (fichas curadas + placeholders).
+    database.init_db(seed=True)
+    print(f"[discover] Catalogo guardado en {config.SPECIES_CATALOG_PATH}")
+    print(f"[discover] Ejecuta ahora: scrape -> dataset -> train -> detect")
 
 
 def cmd_scrape(args: argparse.Namespace) -> None:
@@ -72,7 +92,7 @@ def cmd_scrape(args: argparse.Namespace) -> None:
 
     config.ensure_dirs()
     cfg = _build_cfg(args)
-    scraper.scrape_dataset(cfg=cfg)
+    scraper.scrape_dataset(cfg=cfg, source=args.source)
 
 
 def cmd_sample(args: argparse.Namespace) -> None:
@@ -119,6 +139,15 @@ def cmd_pipeline(args: argparse.Namespace) -> None:
     config.ensure_dirs()
     cfg = _build_cfg(args)
 
+    if args.discover:
+        print("\n===== 0/5  Registro de especies (iNaturalist) =====")
+        from . import species_registry
+
+        pid = None if args.place_id == 0 else args.place_id
+        species_registry.register(
+            place=args.place, place_id=pid, top=args.top, locale="es"
+        )
+
     print("\n===== 1/5  Base de datos veterinaria =====")
     database.init_db(seed=True)
 
@@ -128,7 +157,7 @@ def cmd_pipeline(args: argparse.Namespace) -> None:
     else:
         from . import scraper
 
-        scraper.scrape_dataset(cfg=cfg)
+        scraper.scrape_dataset(cfg=cfg, source=args.source)
 
     print("\n===== 3/5  Construccion del dataset =====")
     dataset.build_dataset(cfg=cfg, use_autolabel=not args.no_autolabel)
@@ -167,9 +196,27 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("info", help="Mostrar catalogo de especies y registros.")
     sp.set_defaults(func=cmd_info)
 
+    # discover
+    sp = sub.add_parser(
+        "discover",
+        help="Registrar especies de una region desde la API de iNaturalist.",
+    )
+    sp.add_argument("--place", default="Yucatán",
+                    help="Nombre de la region (para resolver el place_id).")
+    sp.add_argument("--place-id", type=int, default=67478,
+                    help="place_id de iNaturalist (67478 = estado de Yucatan). "
+                    "Usa 0 para resolverlo por nombre.")
+    sp.add_argument("--top", type=int, default=50,
+                    help="Numero de especies (mas observadas) a registrar.")
+    sp.add_argument("--locale", default="es",
+                    help="Idioma de los nombres comunes (por defecto 'es').")
+    sp.set_defaults(func=cmd_discover)
+
     # scrape
-    sp = sub.add_parser("scrape", help="Descargar y curar imagenes (web scraping).")
+    sp = sub.add_parser("scrape", help="Descargar y curar imagenes.")
     sp.add_argument("--images-per-species", type=int, dest="images_per_species")
+    sp.add_argument("--source", choices=["inat", "bing"], default="inat",
+                    help="Fuente de imagenes: 'inat' (recomendado) o 'bing'.")
     sp.set_defaults(func=cmd_scrape)
 
     # sample
@@ -210,6 +257,12 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Imagen final a analizar (si se omite, se genera una escena).")
     sp.add_argument("--use-sample", action="store_true",
                     help="Usar imagenes sinteticas en vez del scraper real.")
+    sp.add_argument("--discover", action="store_true",
+                    help="Registrar especies desde iNaturalist antes de empezar.")
+    sp.add_argument("--place", default="Yucatán")
+    sp.add_argument("--place-id", type=int, default=67478)
+    sp.add_argument("--top", type=int, default=50)
+    sp.add_argument("--source", choices=["inat", "bing"], default="inat")
     sp.add_argument("--per-species", type=int, default=12)
     sp.add_argument("--images-per-species", type=int, dest="images_per_species")
     sp.add_argument("--no-autolabel", action="store_true")

@@ -33,7 +33,8 @@ de un reporte con imagen anotada.
 | Lenguaje | Python 3.11 |
 | Gestión de entorno | **UV** |
 | Detección de objetos | `ultralytics` (YOLO) |
-| Web scraping | `bing-image-downloader` |
+| Registro de especies / fotos | API de **iNaturalist** (`requests`) |
+| Web scraping (alternativa) | `bing-image-downloader` |
 | Curación de imágenes | `Pillow` (PIL) |
 | Base de datos | `sqlite3` (librería estándar) |
 | Procesamiento visual | Ultralytics / OpenCV / Pillow |
@@ -122,9 +123,10 @@ uv run python main.py <comando> [opciones]
 
 | Comando | Descripción |
 | --- | --- |
+| `discover` | Registra especies de una región desde la API de iNaturalist. |
 | `initdb` | Crea y puebla la base de datos veterinaria. |
 | `info` | Muestra el catálogo de especies y sus registros. |
-| `scrape` | Descarga y cura imágenes reales (web scraping). |
+| `scrape` | Descarga y cura imágenes reales (`--source inat`/`bing`). |
 | `sample` | Genera imágenes sintéticas de ejemplo (offline). |
 | `dataset` | Construye el dataset YOLO (auto-etiquetado + split). |
 | `train` | Fine-tuning del modelo YOLO. |
@@ -140,26 +142,73 @@ uv run python main.py detect --help
 
 ---
 
-## Flujo real con web scraping
+## Registro dinámico de especies (iNaturalist)
 
-Para construir el dataset a partir de imágenes reales descargadas de internet:
+En lugar de una lista fija escrita a mano, el catálogo de especies se puede
+**generar automáticamente** desde la API de [iNaturalist](https://www.inaturalist.org/),
+tomando las especies animales realmente observadas en Yucatán:
 
 ```bash
-uv run python main.py initdb
-uv run python main.py scrape --images-per-species 60
-uv run python main.py dataset
-uv run python main.py train --epochs 60
-uv run python main.py detect ruta/a/mi_imagen.jpg
+uv run python main.py discover --top 50            # estado de Yucatán (place_id 67478)
+uv run python main.py discover --place "Quintana Roo" --place-id 0 --top 30
 ```
 
-- **`scrape`** descarga imágenes con `bing-image-downloader` y **purga** los
-  archivos corruptos, no válidos o demasiado pequeños con `Pillow`.
-- **`dataset`** realiza un **auto-etiquetado**: usa un YOLO preentrenado para
-  ubicar el objeto principal de cada imagen; si no encuentra nada, recorta la
-  región saliente (no-fondo) o, en última instancia, usa la imagen completa.
+Esto consulta el reino Animalia (`taxon_id=1`) por región, toma las **Top-N
+especies más observadas** y guarda el catálogo en `data/species_catalog.json`.
+A partir de ese momento, **todo el pipeline usa ese catálogo dinámico** (si el
+archivo no existe, se usa el catálogo por defecto de 10 especies).
 
-> Nota: el auto-etiquetado es una aproximación práctica para una demo. Para
-> producción se recomienda revisar/corregir las anotaciones manualmente.
+Al registrar, la base de datos se siembra automáticamente:
+
+- Las especies con **ficha veterinaria curada** (por nombre científico) reciben
+  su nivel de riesgo, síntomas y primeros auxilios.
+- El resto queda como **placeholder** (campo de daños vacío) y, por tanto,
+  dispara la regla estricta hasta que un especialista complete su ficha. Es lo
+  normal: la API da nombres y fotos, pero **no** información de toxicidad canina.
+
+## Flujo real (extremo a extremo)
+
+```bash
+uv run python main.py discover --top 50                 # 1. registrar especies (iNaturalist)
+uv run python main.py scrape --images-per-species 60    # 2. descargar y curar imágenes
+uv run python main.py dataset                            # 3. auto-etiquetar + dataset YOLO
+uv run python main.py train --epochs 60                  # 4. fine-tuning
+uv run python main.py detect ruta/a/mi_imagen.jpg        # 5. inferencia
+```
+
+O todo junto: `uv run python main.py pipeline --discover --top 50`.
+
+### Fuentes de imágenes
+
+`scrape` acepta `--source`:
+
+- **`inat`** (por defecto, recomendado) — descarga **fotos verificadas del
+  taxón exacto** desde iNaturalist (grado de investigación). Etiquetado
+  fiable y correcto.
+- **`bing`** — usa `bing-image-downloader`. **Poco fiable en la práctica**: con
+  frecuencia devuelve imágenes irrelevantes (p. ej. el nombre científico
+  `Phoenicopterus ruber` devolvió pósters de películas, y el común "Flamenco"
+  fotos de baile flamenco). Se conserva solo como alternativa.
+
+En ambos casos, las imágenes corruptas, no válidas o demasiado pequeñas se
+**purgan** con `Pillow`.
+
+### Auto-etiquetado
+
+`dataset` realiza un **auto-etiquetado**: usa un YOLO preentrenado para ubicar
+el objeto principal de cada imagen; si no encuentra nada, recorta la región
+saliente (no-fondo) o, en última instancia, usa la imagen completa.
+
+> Nota: el auto-etiquetado es una aproximación práctica. Para producción se
+> recomienda revisar/corregir las anotaciones manualmente.
+
+### ¿Detecta “cualquier” animal de Yucatán?
+
+Con `discover --top 50` el sistema queda limitado a esas 50 especies (las más
+observadas). Es un detector de **conjunto cerrado**: sube el `--top` para
+ampliar la cobertura, pero la calidad depende del tamaño del dataset y del
+número de épocas. La toxicidad solo se reporta para las especies con ficha
+curada; el resto cae en la regla estricta.
 
 ---
 
@@ -167,18 +216,19 @@ uv run python main.py detect ruta/a/mi_imagen.jpg
 
 ```
 yucatan_vision/
-├── config.py          # Catálogo de especies, rutas e hiperparámetros
-├── vet_data.py        # Datos veterinarios semilla
-├── database.py        # Capa SQLite + regla estricta de toxicidad
-├── scraper.py         # Web scraping + curación con Pillow
-├── sample_images.py   # Generador de imágenes sintéticas (demo offline)
-├── dataset.py         # Auto-etiquetado + dataset YOLO + YAML
-├── train.py           # Fine-tuning del detector YOLO
-├── detect.py          # Inferencia multiobjeto, Top-3, DB e imagen anotada
-├── logging_config.py  # Configuración de la bitácora de auditoría
-└── cli.py             # Interfaz de línea de comandos
-main.py                # Punto de entrada
-logs/                  # Bitácoras de auditoría generadas automáticamente
+├── config.py            # Catálogo activo (dinámico o por defecto), rutas e hiperparámetros
+├── species_registry.py  # Registro de especies + descarga de fotos (API iNaturalist)
+├── vet_data.py          # Fichas veterinarias curadas (por nombre científico)
+├── database.py          # Capa SQLite + siembra desde catálogo + regla estricta
+├── scraper.py           # Descarga (iNaturalist/Bing) + curación con Pillow
+├── sample_images.py     # Generador de imágenes sintéticas (demo offline)
+├── dataset.py           # Auto-etiquetado + dataset YOLO + YAML
+├── train.py             # Fine-tuning del detector YOLO
+├── detect.py            # Inferencia multiobjeto, Top-3, DB e imagen anotada
+├── logging_config.py    # Configuración de la bitácora de auditoría
+└── cli.py               # Interfaz de línea de comandos
+main.py                  # Punto de entrada
+logs/                    # Bitácoras de auditoría generadas automáticamente
 ```
 
 Artefactos generados (ignorados por git): `data/`, `models/`, `runs/`,

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import config
-from .vet_data import VET_RECORDS
+from .vet_data import get_curated
 
 logger = logging.getLogger(__name__)
 
@@ -72,25 +72,68 @@ def init_db(db_path: Path | str = config.DB_PATH, *, seed: bool = True) -> None:
 
 
 def _seed(conn: sqlite3.Connection) -> None:
-    """Inserta o actualiza los registros semilla definidos en ``vet_data``."""
-    conn.executemany(
-        """
-        INSERT INTO especies
-            (species_key, common_name, scientific_name,
-             risk_level, toxicity, symptoms, first_aid)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(species_key) DO UPDATE SET
-            common_name     = excluded.common_name,
-            scientific_name = excluded.scientific_name,
-            risk_level      = excluded.risk_level,
-            toxicity        = excluded.toxicity,
-            symptoms        = excluded.symptoms,
-            first_aid       = excluded.first_aid
-        """,
-        VET_RECORDS,
-    )
+    """Siembra la base de datos a partir del catalogo de especies ACTIVO.
+
+    Por cada especie del catalogo (``config.SPECIES``):
+
+    * Si existe ficha curada (por nombre cientifico), se inserta/actualiza con
+      la informacion veterinaria completa.
+    * Si no existe ficha curada, se inserta un registro *placeholder* con el
+      campo de danos vacio (respetando ediciones manuales previas), de modo que
+      la especie quede registrada pero dispare la regla estricta hasta que un
+      especialista complete su ficha.
+    """
+    curated_count = 0
+    placeholder_count = 0
+
+    for sp in config.SPECIES:
+        curated = get_curated(sp.scientific_name)
+        common = (curated or {}).get("common_name") or sp.common_name
+        if curated:
+            conn.execute(
+                """
+                INSERT INTO especies
+                    (species_key, common_name, scientific_name,
+                     risk_level, toxicity, symptoms, first_aid)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(species_key) DO UPDATE SET
+                    common_name     = excluded.common_name,
+                    scientific_name = excluded.scientific_name,
+                    risk_level      = excluded.risk_level,
+                    toxicity        = excluded.toxicity,
+                    symptoms        = excluded.symptoms,
+                    first_aid       = excluded.first_aid
+                """,
+                (
+                    sp.key,
+                    common,
+                    sp.scientific_name,
+                    curated.get("risk_level", ""),
+                    curated.get("toxicity", ""),
+                    curated.get("symptoms", ""),
+                    curated.get("first_aid", ""),
+                ),
+            )
+            curated_count += 1
+        else:
+            # No sobreescribe ediciones manuales: inserta solo si no existe.
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO especies
+                    (species_key, common_name, scientific_name,
+                     risk_level, toxicity, symptoms, first_aid)
+                VALUES (?, ?, ?, '', '', '', '')
+                """,
+                (sp.key, common, sp.scientific_name),
+            )
+            placeholder_count += 1
+
     conn.commit()
-    logger.info("Datos veterinarios semilla cargados (%d registros)", len(VET_RECORDS))
+    logger.info(
+        "Base de datos sembrada desde el catalogo: %d fichas curadas, "
+        "%d placeholders (regla estricta)",
+        curated_count, placeholder_count,
+    )
 
 
 def get_record(
