@@ -26,6 +26,10 @@ DATASET_YAML: Path = DATASET_DIR / "yucatan.yaml"
 # Base de datos veterinaria local.
 DB_PATH: Path = DATA_DIR / "veterinaria.db"
 
+# Catalogo de especies generado dinamicamente (p. ej. desde iNaturalist).
+# Si este archivo existe, su contenido reemplaza al catalogo por defecto.
+SPECIES_CATALOG_PATH: Path = DATA_DIR / "species_catalog.json"
+
 # Modelos y resultados.
 MODELS_DIR: Path = ROOT_DIR / "models"
 RUNS_DIR: Path = ROOT_DIR / "runs"
@@ -58,10 +62,11 @@ class Species:
     query: str
 
 
-# Catalogo de especies endemicas / representativas de la peninsula de Yucatan.
-# Se incluye una mezcla intencional de especies peligrosas/toxicas para caninos
-# y especies inofensivas para demostrar la regla estricta de la base de datos.
-SPECIES: list[Species] = [
+# Catalogo POR DEFECTO de especies endemicas / representativas de Yucatan.
+# Se usa cuando no existe un catalogo dinamico en disco (species_catalog.json).
+# Incluye una mezcla intencional de especies peligrosas/toxicas para caninos y
+# especies inofensivas para demostrar la regla estricta de la base de datos.
+DEFAULT_SPECIES: list[Species] = [
     Species(
         key="sapo_gigante",
         common_name="Sapo gigante",
@@ -124,11 +129,54 @@ SPECIES: list[Species] = [
     ),
 ]
 
-# Listas y mapeos derivados usados por YOLO (el indice = id de clase).
-CLASS_NAMES: list[str] = [s.key for s in SPECIES]
-NAME_TO_ID: dict[str, int] = {name: i for i, name in enumerate(CLASS_NAMES)}
-ID_TO_NAME: dict[int, str] = {i: name for i, name in enumerate(CLASS_NAMES)}
-KEY_TO_SPECIES: dict[str, Species] = {s.key: s for s in SPECIES}
+def _load_species_from_disk(path: Path = SPECIES_CATALOG_PATH) -> list[Species] | None:
+    """Carga el catalogo dinamico desde JSON, o ``None`` si no existe/invalido."""
+    import json
+
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entries = data.get("species", data) if isinstance(data, dict) else data
+        species = [
+            Species(
+                key=e["key"],
+                common_name=e.get("common_name") or e["key"],
+                scientific_name=e.get("scientific_name", ""),
+                query=e.get("query") or e.get("scientific_name") or e["key"],
+            )
+            for e in entries
+        ]
+        return species or None
+    except (ValueError, KeyError, TypeError, OSError):
+        return None
+
+
+def reload_catalog() -> list["Species"]:
+    """Recalcula el catalogo activo y los mapeos derivados (idempotente).
+
+    Prioriza el catalogo dinamico en ``SPECIES_CATALOG_PATH``; si no existe,
+    usa ``DEFAULT_SPECIES``. Rebindea las globales del modulo para que el resto
+    del codigo (que accede via ``config.SPECIES``, etc.) vea el catalogo activo.
+    """
+    global SPECIES, CLASS_NAMES, NAME_TO_ID, ID_TO_NAME, KEY_TO_SPECIES
+
+    loaded = _load_species_from_disk()
+    SPECIES = loaded if loaded is not None else list(DEFAULT_SPECIES)
+    CLASS_NAMES = [s.key for s in SPECIES]
+    NAME_TO_ID = {name: i for i, name in enumerate(CLASS_NAMES)}
+    ID_TO_NAME = {i: name for i, name in enumerate(CLASS_NAMES)}
+    KEY_TO_SPECIES = {s.key: s for s in SPECIES}
+    return SPECIES
+
+
+# Catalogo activo y mapeos derivados (indice = id de clase para YOLO).
+SPECIES: list[Species] = []
+CLASS_NAMES: list[str] = []
+NAME_TO_ID: dict[str, int] = {}
+ID_TO_NAME: dict[int, str] = {}
+KEY_TO_SPECIES: dict[str, Species] = {}
+reload_catalog()
 
 
 @dataclass
