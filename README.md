@@ -1,28 +1,128 @@
-# Visión Artificial — Animales Endémicos de Yucatán
+# Visión Artificial — Animales de Yucatán y su Toxicidad para Caninos
 
-Sistema de visión por computadora que recibe la **ruta de una imagen**, detecta
-de forma **simultánea** varios animales endémicos de Yucatán mediante cuadros
-delimitadores y **evalúa su nivel de toxicidad o peligro para mascotas
-caninas** consultando una base de datos veterinaria local.
-
-El proyecto es una **demo completa de extremo a extremo**: recolección
-automática de datos (web scraping), curación de imágenes, construcción del
-dataset, fine-tuning de un detector YOLO, inferencia multiobjeto y generación
-de un reporte con imagen anotada.
+Sistema de visión por computadora que, dada la **ruta de una imagen**, detecta
+**varios animales a la vez** mediante cuadros delimitadores y **evalúa el
+peligro/toxicidad de cada uno para un perro**, consultando una base de datos
+veterinaria local.
 
 ---
 
-## Tabla de contenido
+## ¿Qué hace este proyecto?
 
-- [Stack tecnológico](#stack-tecnológico)
-- [Requisitos](#requisitos)
-- [Instalación con UV](#instalación-con-uv)
-- [Uso rápido (demo)](#uso-rápido-demo)
-- [Comandos disponibles](#comandos-disponibles)
-- [Flujo real con web scraping](#flujo-real-con-web-scraping)
-- [Arquitectura del proyecto](#arquitectura-del-proyecto)
-- [La regla estricta de toxicidad](#la-regla-estricta-de-toxicidad)
-- [Especificación original del proyecto](#especificación-original-del-proyecto)
+- **Registra especies automáticamente** desde la API de
+  [iNaturalist](https://www.inaturalist.org/): toma las especies animales más
+  observadas en Yucatán y arma con ellas el catálogo del sistema.
+- **Recolecta y cura el dataset** solo: descarga fotos verificadas de cada
+  especie y purga con `Pillow` los archivos corruptos, inválidos o muy pequeños.
+- **Entrena un detector de objetos** (YOLO / `ultralytics`) mediante fine-tuning
+  para ubicar e identificar las especies aprendidas.
+- **Detecta múltiples animales en una foto**, dibujando un cuadro delimitador
+  sobre cada uno (no solo clasifica la imagen completa).
+- **Reporta el Top-3** de especies más probables por cada detección.
+- **Cruza cada detección con la base de datos veterinaria** (SQLite) para mostrar
+  nivel de riesgo, síntomas y primeros auxilios.
+- **Aplica la regla estricta:** si una especie no tiene registro o su campo de
+  daños está vacío, emite obligatoriamente
+  **"No hay registro de toxicidad hacia caninos"**.
+- **Exporta la imagen anotada** (cuadros + nivel de riesgo) y **registra toda su
+  actividad** en una bitácora de auditoría (`logs/`).
+
+---
+
+## Cómo usarlo
+
+### 1. Instalar
+
+Requiere [UV](https://docs.astral.sh/uv/) (gestor de entorno) y conexión a
+internet la primera vez (para el modelo base y la descarga de datos).
+
+```bash
+# Instalar UV (si no lo tienes)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Instalar dependencias del proyecto
+uv sync
+```
+
+> Cualquier librería nueva se añade con `uv add <paquete>` (no uses `pip`).
+
+### 2. Probar rápido (sin internet, con datos sintéticos)
+
+La forma más rápida de ver el sistema completo funcionando de extremo a extremo:
+
+```bash
+uv run python main.py pipeline --use-sample --per-species 18 --epochs 20
+```
+
+### 3. Uso real (fotos reales de Yucatán)
+
+```bash
+uv run python main.py discover --top 50                 # 1. registrar especies (iNaturalist)
+uv run python main.py scrape --images-per-species 60    # 2. descargar y curar imágenes
+uv run python main.py dataset                            # 3. auto-etiquetar + dataset YOLO
+uv run python main.py train --epochs 60                  # 4. fine-tuning del modelo
+uv run python main.py detect ruta/a/mi_foto.jpg          # 5. analizar una imagen
+```
+
+O todo junto en un solo comando:
+
+```bash
+uv run python main.py pipeline --discover --top 50
+```
+
+### 4. Analizar tu propia imagen (con el modelo ya entrenado)
+
+```bash
+uv run python main.py detect ruta/a/mi_foto.jpg
+```
+
+El reporte se imprime en consola y la imagen anotada se guarda en
+`outputs/mi_foto_analizado.jpg`.
+
+**Ejemplo de salida:**
+
+```
+[Deteccion #1] Iguana negra  (riesgo: BAJO)
+  Ubicacion (bbox): (74.2, 411.8) - (267.8, 589.5)
+  Top 3 especies mas probables:
+    1. Iguana negra de cola espinosa  88.0%
+    2. ...
+  Toxicidad/danos: No venenosa; riesgo por mordida defensiva...
+  Sintomas: Heridas superficiales por mordida o arananzos.
+  Primeros auxilios: Limpiar y desinfectar la herida...
+
+[Deteccion #2] Flamenco americano  (riesgo: DESCONOCIDO)
+  Top 3 especies mas probables:
+    1. Flamenco americano            75.9%
+  No hay registro de toxicidad hacia caninos
+```
+
+---
+
+## Comandos disponibles
+
+```bash
+uv run python main.py <comando> [opciones]
+```
+
+| Comando | Descripción |
+| --- | --- |
+| `discover` | Registra especies de una región desde la API de iNaturalist. |
+| `initdb` | Crea y puebla la base de datos veterinaria. |
+| `info` | Muestra el catálogo de especies activo y sus registros. |
+| `scrape` | Descarga y cura imágenes reales (`--source inat`/`bing`). |
+| `sample` | Genera imágenes sintéticas de ejemplo (offline). |
+| `dataset` | Construye el dataset YOLO (auto-etiquetado + split). |
+| `train` | Fine-tuning del modelo YOLO. |
+| `detect <img>` | Analiza una imagen y exporta el resultado. |
+| `pipeline` | Ejecuta todo el flujo de extremo a extremo. |
+
+Opciones útiles: `--top`, `--source`, `--epochs`, `--imgsz`, `--batch`,
+`--conf`, `--iou`, `--topk`, `--images-per-species`. Ayuda de cada comando:
+
+```bash
+uv run python main.py detect --help
+```
 
 ---
 
@@ -41,174 +141,56 @@ de un reporte con imagen anotada.
 
 ---
 
-## Requisitos
+## Cómo funciona por dentro
 
-- [UV](https://docs.astral.sh/uv/) instalado.
-- Conexión a internet la **primera** vez (para descargar el modelo base
-  `yolov8n.pt` y, si se usa, para el web scraping).
+### Registro dinámico de especies (iNaturalist)
 
-Instalar UV (si aún no lo tienes):
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
----
-
-## Instalación con UV
-
-Todas las dependencias se gestionan con UV. Basta con sincronizar el entorno:
-
-```bash
-uv sync
-```
-
-> Cualquier librería adicional debe añadirse con `uv add <paquete>` para no
-> contaminar la instalación global de Python.
-
----
-
-## Uso rápido (demo)
-
-La forma más sencilla de ver todo el sistema funcionando **sin depender de la
-red** es usar imágenes sintéticas de ejemplo:
-
-```bash
-uv run python main.py pipeline --use-sample --per-species 18 --epochs 20
-```
-
-Esto ejecuta las 5 etapas:
-
-1. Crea/puebla la base de datos veterinaria (SQLite).
-2. Genera imágenes de ejemplo por especie.
-3. Construye el dataset YOLO (auto-etiquetado + split + YAML).
-4. Hace fine-tuning del modelo YOLO.
-5. Analiza una escena de prueba: imprime el **Top-3** por detección, consulta
-   la base de datos y exporta la imagen anotada en `outputs/`.
-
-Para analizar una imagen propia con el modelo ya entrenado:
-
-```bash
-uv run python main.py detect ruta/a/mi_imagen.jpg
-```
-
-El reporte se imprime en consola y la imagen anotada se guarda en
-`outputs/mi_imagen_analizado.jpg`.
-
-Ejemplo de salida en consola:
-
-```
-[Deteccion #1] Sapo gigante  (riesgo: ALTO)
-  Ubicacion (bbox): (74.2, 411.8) - (267.8, 589.5)
-  Top 3 especies mas probables:
-    1. Sapo gigante                  98.1%
-    2. Nauyaca                        1.2%
-    3. Boa (ochkan)                   0.4%
-  Toxicidad/danos: Secrecion de bufotoxinas por las glandulas parotidas...
-  Sintomas: Salivacion excesiva, encias rojas, vomito, temblores...
-  Primeros auxilios: Enjuagar la boca con agua corriente...
-
-[Deteccion #2] Coati / tejon  (riesgo: DESCONOCIDO)
-  ...
-  No hay registro de toxicidad hacia caninos
-```
-
----
-
-## Comandos disponibles
-
-```bash
-uv run python main.py <comando> [opciones]
-```
-
-| Comando | Descripción |
-| --- | --- |
-| `discover` | Registra especies de una región desde la API de iNaturalist. |
-| `initdb` | Crea y puebla la base de datos veterinaria. |
-| `info` | Muestra el catálogo de especies y sus registros. |
-| `scrape` | Descarga y cura imágenes reales (`--source inat`/`bing`). |
-| `sample` | Genera imágenes sintéticas de ejemplo (offline). |
-| `dataset` | Construye el dataset YOLO (auto-etiquetado + split). |
-| `train` | Fine-tuning del modelo YOLO. |
-| `detect <img>` | Analiza una imagen y exporta el resultado. |
-| `pipeline` | Ejecuta toda la demo de extremo a extremo. |
-
-Opciones útiles: `--epochs`, `--imgsz`, `--batch`, `--conf`, `--iou`,
-`--topk`, `--images-per-species`. Consulta la ayuda de cada comando:
-
-```bash
-uv run python main.py detect --help
-```
-
----
-
-## Registro dinámico de especies (iNaturalist)
-
-En lugar de una lista fija escrita a mano, el catálogo de especies se puede
-**generar automáticamente** desde la API de [iNaturalist](https://www.inaturalist.org/),
-tomando las especies animales realmente observadas en Yucatán:
+En lugar de una lista fija, el catálogo se **genera automáticamente**:
 
 ```bash
 uv run python main.py discover --top 50            # estado de Yucatán (place_id 67478)
 uv run python main.py discover --place "Quintana Roo" --place-id 0 --top 30
 ```
 
-Esto consulta el reino Animalia (`taxon_id=1`) por región, toma las **Top-N
-especies más observadas** y guarda el catálogo en `data/species_catalog.json`.
-A partir de ese momento, **todo el pipeline usa ese catálogo dinámico** (si el
-archivo no existe, se usa el catálogo por defecto de 10 especies).
+Consulta el reino Animalia (`taxon_id=1`) por región, toma las **Top-N especies
+más observadas** y guarda el catálogo en `data/species_catalog.json`. A partir de
+ahí **todo el pipeline usa ese catálogo** (si el archivo no existe, se usa un
+catálogo por defecto de 10 especies). Al registrar, la base de datos se siembra:
+las especies con **ficha curada** (por nombre científico) reciben su información
+veterinaria; el resto queda como **placeholder** y dispara la regla estricta.
 
-Al registrar, la base de datos se siembra automáticamente:
+### Fuentes de imágenes (`scrape --source`)
 
-- Las especies con **ficha veterinaria curada** (por nombre científico) reciben
-  su nivel de riesgo, síntomas y primeros auxilios.
-- El resto queda como **placeholder** (campo de daños vacío) y, por tanto,
-  dispara la regla estricta hasta que un especialista complete su ficha. Es lo
-  normal: la API da nombres y fotos, pero **no** información de toxicidad canina.
+- **`inat`** (por defecto, recomendado) — fotos **verificadas del taxón exacto**
+  desde iNaturalist (grado de investigación). Etiquetado fiable.
+- **`bing`** — `bing-image-downloader`. **Poco fiable** (a menudo devuelve
+  imágenes irrelevantes); se conserva solo como alternativa.
 
-## Flujo real (extremo a extremo)
-
-```bash
-uv run python main.py discover --top 50                 # 1. registrar especies (iNaturalist)
-uv run python main.py scrape --images-per-species 60    # 2. descargar y curar imágenes
-uv run python main.py dataset                            # 3. auto-etiquetar + dataset YOLO
-uv run python main.py train --epochs 60                  # 4. fine-tuning
-uv run python main.py detect ruta/a/mi_imagen.jpg        # 5. inferencia
-```
-
-O todo junto: `uv run python main.py pipeline --discover --top 50`.
-
-### Fuentes de imágenes
-
-`scrape` acepta `--source`:
-
-- **`inat`** (por defecto, recomendado) — descarga **fotos verificadas del
-  taxón exacto** desde iNaturalist (grado de investigación). Etiquetado
-  fiable y correcto.
-- **`bing`** — usa `bing-image-downloader`. **Poco fiable en la práctica**: con
-  frecuencia devuelve imágenes irrelevantes (p. ej. el nombre científico
-  `Phoenicopterus ruber` devolvió pósters de películas, y el común "Flamenco"
-  fotos de baile flamenco). Se conserva solo como alternativa.
-
-En ambos casos, las imágenes corruptas, no válidas o demasiado pequeñas se
-**purgan** con `Pillow`.
+En ambos casos, las imágenes corruptas/inválidas/pequeñas se **purgan** con `Pillow`.
 
 ### Auto-etiquetado
 
-`dataset` realiza un **auto-etiquetado**: usa un YOLO preentrenado para ubicar
-el objeto principal de cada imagen; si no encuentra nada, recorta la región
-saliente (no-fondo) o, en última instancia, usa la imagen completa.
+`dataset` usa un YOLO preentrenado para ubicar el objeto principal de cada
+imagen; si no encuentra nada, recorta la región saliente (no-fondo) o usa la
+imagen completa. Es una aproximación práctica; para producción conviene revisar
+las anotaciones a mano.
 
-> Nota: el auto-etiquetado es una aproximación práctica. Para producción se
-> recomienda revisar/corregir las anotaciones manualmente.
+### Regla estricta de toxicidad
 
-### ¿Detecta “cualquier” animal de Yucatán?
+Si un animal detectado **no tiene registro** en la base de datos, o su campo de
+daños está **vacío**, el sistema emite obligatoriamente:
 
-Con `discover --top 50` el sistema queda limitado a esas 50 especies (las más
-observadas). Es un detector de **conjunto cerrado**: sube el `--top` para
-ampliar la cobertura, pero la calidad depende del tamaño del dataset y del
-número de épocas. La toxicidad solo se reporta para las especies con ficha
-curada; el resto cae en la regla estricta.
+> **"No hay registro de toxicidad hacia caninos"**
+
+### Bitácora de auditoría (`logs/`)
+
+Cada comando registra su actividad con el módulo `logging` en `logs/app.log`
+(niveles INFO / WARNING / ERROR). Formato:
+
+```
+2026-07-18 16:40:22 — [WARNING] Especie "coati" con campo de danos vacio — regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-18 16:40:22 — [ERROR] No existe la imagen solicitada: "outputs/no_existe.jpg"
+```
 
 ---
 
@@ -231,50 +213,19 @@ main.py                  # Punto de entrada
 logs/                    # Bitácoras de auditoría generadas automáticamente
 ```
 
-Artefactos generados (ignorados por git): `data/`, `models/`, `runs/`,
-`outputs/`.
+Artefactos generados (ignorados por git): `data/`, `models/`, `runs/`, `outputs/`.
 
 ---
 
-## Bitácora de auditoría (logs)
+## Alcance y limitaciones
 
-El sistema registra automáticamente su actividad con el módulo estándar
-`logging` en la carpeta [`logs/`](logs/) (por defecto `logs/app.log`). Cada
-comando inicializa la bitácora y registra:
-
-- **INFO** — eventos clave: inicio/fin de comandos, inicialización de la base
-  de datos, generación de imágenes, construcción del dataset, entrenamiento,
-  cada detección (especie, confianza, riesgo, bbox) y exportación de imágenes.
-- **WARNING** — situaciones a vigilar: aplicación de la regla estricta,
-  imágenes sin resultados, uso del modelo base como respaldo.
-- **ERROR** — fallos: imagen inexistente, fallo de descarga, comando abortado
-  (con traza completa).
-
-Formato de cada entrada:
-
-```
-2026-07-18 16:40:22 — [WARNING] Especie "coati" con campo de danos vacio — regla estricta: "No hay registro de toxicidad hacia caninos"
-2026-07-18 16:40:22 — [ERROR] No existe la imagen solicitada: "outputs/no_existe.jpg"
-```
-
-Opciones (en `logging_config.setup_logging`): `daily=True` genera un archivo por
-día (`logs/YYYY-MM-DD.log`) en lugar de `logs/app.log`.
-
----
-
-## La regla estricta de toxicidad
-
-Si un animal detectado **no tiene registro** en la base de datos, o su campo de
-daños (`toxicity`) está **vacío**, el sistema emite obligatoriamente:
-
-> **"No hay registro de toxicidad hacia caninos"**
-
-Para demostrarlo, la base de datos incluye a propósito dos casos límite:
-
-- `coati` → existe pero con el campo de daños vacío.
-- `pavo_ocelado` → ausente por completo de la base de datos.
-
-Ambos disparan el mensaje obligatorio durante la inferencia.
+- Es un detector de **conjunto cerrado**: reconoce solo las especies registradas
+  (top 50 por defecto). Subir `--top` amplía la cobertura, a costa de más datos y
+  entrenamiento.
+- La **toxicidad** solo se reporta para especies con ficha curada; el resto cae
+  en la regla estricta hasta que un especialista la complete (ninguna API aporta
+  información veterinaria de toxicidad canina).
+- La calidad de detección depende del tamaño del dataset y del número de épocas.
 
 ---
 
