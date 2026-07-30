@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visión Yucatán — Riesgo para caninos</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a2129; --panel2:#222b35; --line:#2f3a46;
+    --txt:#e8edf2; --muted:#93a1b0; --accent:#3ddc97;
+    --alto:#e5484d; --medio:#f5a524; --bajo:#e3d026; --ninguno:#30a46c; --desconocido:#8b98a5;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt); min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  header{
+    padding:28px 24px 20px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#141b22,#0f1419);
+  }
+  header h1{margin:0 0 6px; font-size:22px; letter-spacing:-.3px}
+  header p{margin:0; color:var(--muted); font-size:14px}
+  main{max-width:1080px; margin:0 auto; padding:24px}
+
+  #aviso{
+    display:none; margin-bottom:18px; padding:14px 16px; border-radius:10px;
+    background:#3a2317; border:1px solid #7c4a24; color:#ffcf9e; font-size:14px; line-height:1.5;
+  }
+  #aviso code{background:#00000055; padding:2px 6px; border-radius:4px}
+
+  .zona{
+    border:2px dashed var(--line); border-radius:14px; background:var(--panel);
+    padding:44px 24px; text-align:center; cursor:pointer; transition:.15s;
+  }
+  .zona:hover,.zona.drag{border-color:var(--accent); background:var(--panel2)}
+  .zona svg{opacity:.5; margin-bottom:12px}
+  .zona b{display:block; font-size:16px; margin-bottom:4px}
+  .zona span{color:var(--muted); font-size:13px}
+  input[type=file]{display:none}
+
+  #cargando{display:none; text-align:center; padding:32px; color:var(--muted)}
+  .spinner{
+    width:28px; height:28px; margin:0 auto 12px; border:3px solid var(--line);
+    border-top-color:var(--accent); border-radius:50%; animation:giro .8s linear infinite;
+  }
+  @keyframes giro{to{transform:rotate(360deg)}}
+
+  #error{
+    display:none; margin-top:18px; padding:14px 16px; border-radius:10px;
+    background:#3a1a1c; border:1px solid #7c2d31; color:#ffb4b7; font-size:14px;
+  }
+
+  #resultado{display:none; margin-top:26px}
+  .grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .marco{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px}
+  .marco img{width:100%; border-radius:8px; display:block}
+  .resumen{font-size:14px; color:var(--muted); margin:0 0 14px}
+
+  .ficha{
+    background:var(--panel); border:1px solid var(--line); border-left-width:4px;
+    border-radius:10px; padding:14px 16px; margin-bottom:14px;
+  }
+  .ficha h3{margin:0 0 4px; font-size:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .badge{font-size:11px; font-weight:700; padding:3px 9px; border-radius:20px; color:#0f1419; letter-spacing:.4px}
+  .conf{font-size:12px; color:var(--muted); font-weight:400}
+  .top3{margin:10px 0; font-size:13px}
+  .top3 .fila{display:flex; justify-content:space-between; padding:3px 0; color:var(--muted)}
+  .top3 .fila i{font-style:normal; color:var(--txt)}
+  .top3 .fila em{font-style:italic; opacity:.6; font-size:12px}
+  .campo{font-size:13px; line-height:1.55; margin:7px 0}
+  .campo b{color:var(--muted); font-weight:600}
+  .sinficha{
+    background:#2a2320; border:1px solid #5c4632; color:#ffd9a8;
+    padding:10px 12px; border-radius:8px; font-size:13px; font-weight:600;
+  }
+  .vacio{text-align:center; color:var(--muted); padding:30px; font-size:14px}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:22px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Visión Yucatán</h1>
+  <p>Detecta animales en una foto y evalúa su riesgo para perros</p>
+</header>
+
+<main>
+  <div id="aviso"></div>
+
+  <div class="zona" id="zona">
+    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v13"/>
+    </svg>
+    <b>Selecciona o arrastra una imagen</b>
+    <span>El análisis empieza automáticamente · JPG, PNG, BMP o WEBP</span>
+  </div>
+  <input type="file" id="archivo" accept="image/*">
+
+  <div id="cargando"><div class="spinner"></div>Analizando imagen…</div>
+  <div id="error"></div>
+
+  <div id="resultado">
+    <div class="grid">
+      <div>
+        <div class="marco"><img id="anotada" alt="Imagen analizada"></div>
+      </div>
+      <div>
+        <p class="resumen" id="resumen"></p>
+        <div id="fichas"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Información orientativa con fines educativos. No sustituye la valoración de un veterinario.</footer>
+
+<script>
+const COLORES = {
+  ALTO:'var(--alto)', MEDIO:'var(--medio)', BAJO:'var(--bajo)',
+  NINGUNO:'var(--ninguno)', DESCONOCIDO:'var(--desconocido)'
+};
+const zona = document.getElementById('zona');
+const archivo = document.getElementById('archivo');
+const cargando = document.getElementById('cargando');
+const error = document.getElementById('error');
+const resultado = document.getElementById('resultado');
+
+zona.addEventListener('click', () => archivo.click());
+zona.addEventListener('dragover', e => { e.preventDefault(); zona.classList.add('drag'); });
+zona.addEventListener('dragleave', () => zona.classList.remove('drag'));
+zona.addEventListener('drop', e => {
+  e.preventDefault(); zona.classList.remove('drag');
+  if (e.dataTransfer.files.length) analizar(e.dataTransfer.files[0]);
+});
+// El análisis se dispara solo al cargar la imagen.
+archivo.addEventListener('change', () => {
+  if (archivo.files.length) analizar(archivo.files[0]);
+});
+
+async function estado() {
+  try {
+    const r = await fetch('/api/estado');
+    const d = await r.json();
+    if (!d.modelo_entrenado) {
+      const aviso = document.getElementById('aviso');
+      aviso.innerHTML = '<b>No hay modelo entrenado.</b> Las detecciones no serán de especies de Yucatán. ' +
+        'Entrena primero con: <code>uv run python main.py discover</code> → ' +
+        '<code>scrape</code> → <code>dataset</code> → <code>train</code>.';
+      aviso.style.display = 'block';
+    }
+  } catch (e) { /* sin bloqueo si falla */ }
+}
+estado();
+
+async function analizar(file) {
+  error.style.display = 'none';
+  resultado.style.display = 'none';
+  cargando.style.display = 'block';
+
+  const datos = new FormData();
+  datos.append('imagen', file);
+
+  try {
+    const r = await fetch('/api/analizar', { method:'POST', body: datos });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Error desconocido');
+    pintar(d);
+  } catch (e) {
+    error.textContent = e.message;
+    error.style.display = 'block';
+  } finally {
+    cargando.style.display = 'none';
+  }
+}
+
+function pintar(d) {
+  document.getElementById('anotada').src = d.imagen_anotada;
+  const resumen = document.getElementById('resumen');
+  const fichas = document.getElementById('fichas');
+  fichas.innerHTML = '';
+
+  if (d.total === 0) {
+    resumen.textContent = '';
+    fichas.innerHTML = '<div class="vacio">No se detectaron animales en la imagen.<br>' +
+      'Prueba con otra foto o con el animal más visible en el encuadre.</div>';
+  } else {
+    resumen.textContent = `${d.total} animal(es) detectado(s) en "${d.archivo}"`;
+    d.detecciones.forEach((det, i) => {
+      const color = COLORES[det.riesgo] || COLORES.DESCONOCIDO;
+      const top3 = det.top3.map((t, j) =>
+        `<div class="fila"><i>${j+1}. ${escapar(t.nombre)} ${t.cientifico ? `<em>${escapar(t.cientifico)}</em>` : ''}</i>
+         <span>${t.confianza}%</span></div>`).join('');
+
+      const ficha = det.tiene_ficha
+        ? `<div class="campo"><b>Toxicidad / daños:</b> ${escapar(det.toxicidad)}</div>
+           <div class="campo"><b>Síntomas:</b> ${escapar(det.sintomas)}</div>
+           <div class="campo"><b>Primeros auxilios:</b> ${escapar(det.primeros_auxilios)}</div>`
+        : `<div class="sinficha">${escapar(det.mensaje)}</div>`;
+
+      fichas.insertAdjacentHTML('beforeend', `
+        <div class="ficha" style="border-left-color:${color}">
+          <h3>${i+1}. ${escapar(det.nombre)}
+            <span class="badge" style="background:${color}">${det.riesgo}</span>
+            <span class="conf">${det.confianza}%</span>
+          </h3>
+          <div class="top3"><b style="font-size:12px;color:var(--muted)">Top 3 más probables</b>${top3}</div>
+          ${ficha}
+        </div>`);
+    });
+  }
+  resultado.style.display = 'block';
+}
+
+function escapar(s) {
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : s;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>
