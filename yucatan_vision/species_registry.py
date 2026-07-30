@@ -39,6 +39,38 @@ DEFAULT_PLACE_NAME = "Yucatán"
 # Reino Animalia: incluye TODOS los animales (aves, reptiles, mamiferos, etc.).
 ANIMALIA_TAXON_ID = 1
 
+# Grupos taxonomicos seleccionables desde la CLI (--taxa), con su id iNaturalist.
+TAXA_ALIASES: dict[str, int] = {
+    "animales": ANIMALIA_TAXON_ID,
+    "insectos": 47158,      # Insecta
+    "aracnidos": 47119,     # Arachnida (aranas, alacranes, garrapatas)
+    "anfibios": 20978,      # Amphibia
+    "ranas": 20979,         # Anura (ranas y sapos)
+    "reptiles": 26036,      # Reptilia
+    "mamiferos": 40151,     # Mammalia
+    "aves": 3,              # Aves
+    "moluscos": 47115,      # Mollusca
+}
+
+# Conjunto por defecto: fauna que un perro puede encontrarse en parques y
+# jardines. Se excluyen las aves porque no representan riesgo de toxicidad.
+DEFAULT_TAXA = "insectos,aracnidos,anfibios,reptiles,mamiferos"
+
+# Especies domesticas o humanas que aparecen en las observaciones pero no
+# tienen sentido en un catalogo de fauna a evaluar (el perro es el paciente).
+EXCLUDED_SCIENTIFIC: set[str] = {
+    "canis familiaris",
+    "canis lupus familiaris",
+    "felis catus",
+    "homo sapiens",
+    "bos taurus",
+    "sus scrofa",
+    "gallus gallus",
+    "equus caballus",
+    "ovis aries",
+    "capra hircus",
+}
+
 USER_AGENT = "yucatan-vision/0.1 (proyecto educativo de vision artificial)"
 _HEADERS = {"User-Agent": USER_AGENT}
 
@@ -50,6 +82,31 @@ def slugify(text: str) -> str:
     text = text.lower().strip()
     text = re.sub(r"[^a-z0-9]+", "_", text)
     return text.strip("_") or "especie"
+
+
+def resolve_taxa(spec: str) -> str:
+    """Traduce una especificacion de grupos a IDs de iNaturalist.
+
+    Acepta alias en espanol separados por coma (``"insectos,reptiles"``) o
+    IDs numericos directos (``"47158,26036"``), o una mezcla de ambos.
+    """
+    ids: list[str] = []
+    for raw in str(spec).split(","):
+        token = raw.strip().lower()
+        if not token:
+            continue
+        if token.isdigit():
+            ids.append(token)
+        elif token in TAXA_ALIASES:
+            ids.append(str(TAXA_ALIASES[token]))
+        else:
+            raise ValueError(
+                f"Grupo taxonomico desconocido: '{token}'. "
+                f"Opciones: {', '.join(sorted(TAXA_ALIASES))} o un id numerico."
+            )
+    if not ids:
+        raise ValueError("No se especifico ningun grupo taxonomico.")
+    return ",".join(dict.fromkeys(ids))
 
 
 def _get(url: str, params: dict, timeout: int = 30) -> dict:
@@ -96,14 +153,23 @@ def discover_species(
     top: int = 50,
     locale: str = "es",
     timeout: int = 30,
+    taxa: str = DEFAULT_TAXA,
 ) -> list[dict]:
     """Descarga las Top-N especies animales de una region desde iNaturalist.
+
+    Args:
+        taxa: Grupos taxonomicos a incluir (alias en espanol o IDs). Por
+            defecto insectos, aracnidos, anfibios, reptiles y mamiferos.
 
     Devuelve una lista de diccionarios con los metadatos crudos de cada especie
     (taxon id, nombre cientifico, nombre comun, iconic taxon y numero de
     observaciones), ordenada por frecuencia de observacion (descendente).
     """
-    logger.info("Descubriendo Top-%d especies (place_id=%d) en iNaturalist", top, place_id)
+    taxon_ids = resolve_taxa(taxa)
+    logger.info(
+        "Descubriendo Top-%d especies (place_id=%d, taxa=%s) en iNaturalist",
+        top, place_id, taxon_ids,
+    )
     entries: list[dict] = []
     per_page = min(200, max(1, top))
     page = 1
@@ -113,7 +179,7 @@ def discover_species(
             f"{API_BASE}/observations/species_counts",
             {
                 "place_id": place_id,
-                "taxon_id": ANIMALIA_TAXON_ID,
+                "taxon_id": taxon_ids,
                 "rank": "species",
                 "locale": locale,
                 "per_page": per_page,
@@ -128,6 +194,9 @@ def discover_species(
             taxon = r.get("taxon") or {}
             sci = taxon.get("name")
             if not sci:
+                continue
+            if sci.strip().lower() in EXCLUDED_SCIENTIFIC:
+                logger.info('Especie domestica/humana omitida del catalogo: "%s"', sci)
                 continue
             common = taxon.get("preferred_common_name") or sci
             entries.append(
@@ -180,6 +249,7 @@ def save_catalog(
     place_name: str,
     place_id: int,
     path: Path = config.SPECIES_CATALOG_PATH,
+    taxa: str = DEFAULT_TAXA,
 ) -> Path:
     """Guarda el catalogo descubierto en JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -187,6 +257,8 @@ def save_catalog(
         "source": "inaturalist",
         "place": place_name,
         "place_id": place_id,
+        "taxa": taxa,
+        "taxon_ids": resolve_taxa(taxa),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(species),
         "species": [
@@ -309,6 +381,7 @@ def register(
     place_id: int | None = DEFAULT_PLACE_ID,
     top: int = 50,
     locale: str = "es",
+    taxa: str = DEFAULT_TAXA,
 ) -> list[Species]:
     """Descubre, guarda y activa el catalogo de especies de una region.
 
@@ -318,17 +391,17 @@ def register(
     if place_id is None:
         place_id = find_place_id(place)
 
-    entries = discover_species(place_id=place_id, top=top, locale=locale)
+    entries = discover_species(place_id=place_id, top=top, locale=locale, taxa=taxa)
     if not entries:
         raise RuntimeError(
             "iNaturalist no devolvio especies. Revisa el place_id o la conexion."
         )
 
     species = _to_species(entries)
-    save_catalog(species, entries, place_name=place, place_id=place_id)
+    save_catalog(species, entries, place_name=place, place_id=place_id, taxa=taxa)
 
     # Activar el catalogo recien guardado en la configuracion en memoria.
     config.reload_catalog()
     print(f"[discover] Registradas {len(species)} especies de '{place}' "
-          f"(place_id={place_id}) desde iNaturalist.")
+          f"(place_id={place_id}, taxa={taxa}) desde iNaturalist.")
     return species

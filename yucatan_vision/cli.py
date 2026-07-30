@@ -8,6 +8,7 @@ Subcomandos disponibles:
     dataset   Construye el dataset YOLO (auto-etiquetado + split + YAML).
     train     Fine-tuning del modelo de deteccion de objetos.
     detect    Analiza una imagen: Top-3, base de datos e imagen anotada.
+    serve     Levanta la interfaz web local (http://127.0.0.1:8000).
     pipeline  Ejecuta todo el flujo de la demo de principio a fin.
     info      Muestra el catalogo de especies y sus registros veterinarios.
 """
@@ -80,6 +81,7 @@ def cmd_discover(args: argparse.Namespace) -> None:
         place_id=place_id,
         top=args.top,
         locale=args.locale,
+        taxa=args.taxa,
     )
     # Sembrar la base de datos con el nuevo catalogo (fichas curadas + placeholders).
     database.init_db(seed=True)
@@ -132,6 +134,13 @@ def cmd_detect(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_serve(args: argparse.Namespace) -> None:
+    from . import webapp
+
+    config.ensure_dirs()
+    webapp.serve(host=args.host, port=args.port, reload=args.reload)
+
+
 def cmd_pipeline(args: argparse.Namespace) -> None:
     """Ejecuta la demo completa de principio a fin."""
     from . import dataset, detect, sample_images, train
@@ -145,7 +154,8 @@ def cmd_pipeline(args: argparse.Namespace) -> None:
 
         pid = None if args.place_id == 0 else args.place_id
         species_registry.register(
-            place=args.place, place_id=pid, top=args.top, locale="es"
+            place=args.place, place_id=pid, top=args.top, locale="es",
+            taxa=args.taxa,
         )
 
     print("\n===== 1/5  Base de datos veterinaria =====")
@@ -208,6 +218,10 @@ def build_parser() -> argparse.ArgumentParser:
                     "Usa 0 para resolverlo por nombre.")
     sp.add_argument("--top", type=int, default=50,
                     help="Numero de especies (mas observadas) a registrar.")
+    sp.add_argument("--taxa", default="insectos,aracnidos,anfibios,reptiles,mamiferos",
+                    help="Grupos taxonomicos separados por coma: insectos, "
+                    "aracnidos, anfibios, ranas, reptiles, mamiferos, aves, "
+                    "moluscos, animales (todos) o IDs de iNaturalist.")
     sp.add_argument("--locale", default="es",
                     help="Idioma de los nombres comunes (por defecto 'es').")
     sp.set_defaults(func=cmd_discover)
@@ -251,6 +265,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--topk", type=int)
     sp.set_defaults(func=cmd_detect)
 
+    # serve
+    sp = sub.add_parser("serve", help="Levantar la interfaz web en localhost.")
+    sp.add_argument("--host", default="127.0.0.1",
+                    help="Interfaz de red (por defecto solo localhost).")
+    sp.add_argument("--port", type=int, default=8000)
+    sp.add_argument("--reload", action="store_true",
+                    help="Recarga automatica (desarrollo).")
+    sp.set_defaults(func=cmd_serve)
+
     # pipeline
     sp = sub.add_parser("pipeline", help="Ejecutar la demo completa de extremo a extremo.")
     sp.add_argument("--image", default=None,
@@ -262,6 +285,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--place", default="Yucatán")
     sp.add_argument("--place-id", type=int, default=67478)
     sp.add_argument("--top", type=int, default=50)
+    sp.add_argument("--taxa", default="insectos,aracnidos,anfibios,reptiles,mamiferos")
     sp.add_argument("--source", choices=["inat", "bing"], default="inat")
     sp.add_argument("--per-species", type=int, default=12)
     sp.add_argument("--images-per-species", type=int, dest="images_per_species")
