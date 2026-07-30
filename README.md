@@ -258,15 +258,35 @@ Artefactos generados (ignorados por git): `data/raw/`, `data/dataset/`, `runs/`,
 
 ---
 
+## Modelo incluido
+
+El repositorio trae un modelo ya entrenado listo para usar:
+
+| Dato | Valor |
+| --- | --- |
+| Especies | 50 (insectos, arácnidos, anfibios, reptiles y mamíferos de Yucatán) |
+| Con ficha veterinaria | 22 (el resto aplica la regla estricta) |
+| Dataset | ~2 000 fotos reales de iNaturalist (40 por especie) |
+| Entrenamiento | YOLOv8n, 45 épocas, 416 px, CPU |
+| mAP50 global | 0.23 |
+
+Rendimiento observado en las especies de mayor riesgo: cocodrilo de pantano
+(99.8 % de confianza), sapo gigante (88 %), sapo costero (75 %). Mapache y coatí
+se confunden entre sí, aunque ambos comparten nivel de riesgo MEDIO.
+
 ## Alcance y limitaciones
 
-- Es un detector de **conjunto cerrado**: reconoce solo las especies registradas
-  (top 50 por defecto). Subir `--top` amplía la cobertura, a costa de más datos y
+- Es un detector de **conjunto cerrado**: reconoce solo las 50 especies
+  registradas. Subir `--top` amplía la cobertura, a costa de más datos y
   entrenamiento.
+- La precisión es de **nivel demostración**. El mAP50 de 0.23 refleja un dataset
+  pequeño, etiquetado automático débil y entrenamiento en CPU; las especies
+  visualmente distintivas funcionan bien y las parecidas entre sí se confunden.
 - La **toxicidad** solo se reporta para especies con ficha curada; el resto cae
   en la regla estricta hasta que un especialista la complete (ninguna API aporta
   información veterinaria de toxicidad canina).
-- La calidad de detección depende del tamaño del dataset y del número de épocas.
+- La información veterinaria es **orientativa y educativa**; no sustituye la
+  valoración de un profesional.
 
 ---
 
