@@ -1,0 +1,461 @@
+{
+  "source": "inaturalist",
+  "place": "Yucatán",
+  "place_id": 67478,
+  "taxa": "insectos,aracnidos,anfibios,reptiles,mamiferos",
+  "taxon_ids": "47158,47119,20978,26036,40151",
+  "generated_at": "2026-07-30T01:51:28+00:00",
+  "count": 50,
+  "species": [
+    {
+      "key": "iguana_negra_de_cola_espinosa",
+      "common_name": "Iguana negra de cola espinosa",
+      "scientific_name": "Ctenosaura similis",
+      "query": "Ctenosaura similis",
+      "inat_taxon_id": 35303,
+      "iconic_taxon": "Reptilia",
+      "observations": 6273
+    },
+    {
+      "key": "sapo_costero",
+      "common_name": "Sapo costero",
+      "scientific_name": "Incilius valliceps",
+      "query": "Incilius valliceps",
+      "inat_taxon_id": 65860,
+      "iconic_taxon": "Amphibia",
+      "observations": 1627
+    },
+    {
+      "key": "abaniquillo_pardo_del_caribe",
+      "common_name": "Abaniquillo pardo del Caribe",
+      "scientific_name": "Anolis sagrei",
+      "query": "Anolis sagrei",
+      "inat_taxon_id": 116461,
+      "iconic_taxon": "Reptilia",
+      "observations": 1429
+    },
+    {
+      "key": "abeja_melifera_europea",
+      "common_name": "Abeja melífera europea",
+      "scientific_name": "Apis mellifera",
+      "query": "Apis mellifera",
+      "inat_taxon_id": 47219,
+      "iconic_taxon": "Insecta",
+      "observations": 1266
+    },
+    {
+      "key": "cocodrilo_de_pantano",
+      "common_name": "Cocodrilo de pantano",
+      "scientific_name": "Crocodylus moreletii",
+      "query": "Crocodylus moreletii",
+      "inat_taxon_id": 26074,
+      "iconic_taxon": "Reptilia",
+      "observations": 1072
+    },
+    {
+      "key": "besucona_asiatica",
+      "common_name": "Besucona asiática",
+      "scientific_name": "Hemidactylus frenatus",
+      "query": "Hemidactylus frenatus",
+      "inat_taxon_id": 51940,
+      "iconic_taxon": "Reptilia",
+      "observations": 1070
+    },
+    {
+      "key": "lagartija_espinosa_de_puntos_amarillos",
+      "common_name": "Lagartija espinosa de puntos amarillos",
+      "scientific_name": "Sceloporus chrysostictus",
+      "query": "Sceloporus chrysostictus",
+      "inat_taxon_id": 73942,
+      "iconic_taxon": "Reptilia",
+      "observations": 921
+    },
+    {
+      "key": "mazacuata",
+      "common_name": "Mazacuata",
+      "scientific_name": "Boa imperator",
+      "query": "Boa imperator",
+      "inat_taxon_id": 539399,
+      "iconic_taxon": "Reptilia",
+      "observations": 859
+    },
+    {
+      "key": "ardilla_yucateca",
+      "common_name": "Ardilla yucateca",
+      "scientific_name": "Sciurus yucatanensis",
+      "query": "Sciurus yucatanensis",
+      "inat_taxon_id": 46003,
+      "iconic_taxon": "Mammalia",
+      "observations": 792
+    },
+    {
+      "key": "rana_arboricola_mexicana",
+      "common_name": "Rana arborícola mexicana",
+      "scientific_name": "Smilisca baudinii",
+      "query": "Smilisca baudinii",
+      "inat_taxon_id": 24277,
+      "iconic_taxon": "Amphibia",
+      "observations": 764
+    },
+    {
+      "key": "toloque_rayado",
+      "common_name": "Toloque rayado",
+      "scientific_name": "Basiliscus vittatus",
+      "query": "Basiliscus vittatus",
+      "inat_taxon_id": 33118,
+      "iconic_taxon": "Reptilia",
+      "observations": 743
+    },
+    {
+      "key": "chicopipe",
+      "common_name": "Chicopipe",
+      "scientific_name": "Nannotrigona perilampoides",
+      "query": "Nannotrigona perilampoides",
+      "inat_taxon_id": 270991,
+      "iconic_taxon": "Insecta",
+      "observations": 678
+    },
+    {
+      "key": "tarantula_trasero_oxidado_de_yucatan",
+      "common_name": "Tarántula trasero oxidado de Yucatán",
+      "scientific_name": "Tliltocatl epicureanus",
+      "query": "Tliltocatl epicureanus",
+      "inat_taxon_id": 1042039,
+      "iconic_taxon": "Arachnida",
+      "observations": 670
+    },
+    {
+      "key": "sapo_gigante",
+      "common_name": "Sapo gigante",
+      "scientific_name": "Rhinella horribilis",
+      "query": "Rhinella horribilis",
+      "inat_taxon_id": 517119,
+      "iconic_taxon": "Amphibia",
+      "observations": 647
+    },
+    {
+      "key": "mapache",
+      "common_name": "Mapache",
+      "scientific_name": "Procyon lotor",
+      "query": "Procyon lotor",
+      "inat_taxon_id": 41663,
+      "iconic_taxon": "Mammalia",
+      "observations": 643
+    },
+    {
+      "key": "polilla_de_lineas_punteadas",
+      "common_name": "Polilla de líneas punteadas",
+      "scientific_name": "Psamatodes abydata",
+      "query": "Psamatodes abydata",
+      "inat_taxon_id": 228899,
+      "iconic_taxon": "Insecta",
+      "observations": 562
+    },
+    {
+      "key": "polilla_bruja",
+      "common_name": "Polilla Bruja",
+      "scientific_name": "Ascalapha odorata",
+      "query": "Ascalapha odorata",
+      "inat_taxon_id": 61503,
+      "iconic_taxon": "Insecta",
+      "observations": 554
+    },
+    {
+      "key": "mariposa_lunita_palida",
+      "common_name": "Mariposa lunita pálida",
+      "scientific_name": "Anthanassa tulcis",
+      "query": "Anthanassa tulcis",
+      "inat_taxon_id": 194134,
+      "iconic_taxon": "Insecta",
+      "observations": 531
+    },
+    {
+      "key": "geco_yucateco_de_bandas",
+      "common_name": "Geco yucateco de bandas",
+      "scientific_name": "Coleonyx elegans",
+      "query": "Coleonyx elegans",
+      "inat_taxon_id": 33384,
+      "iconic_taxon": "Reptilia",
+      "observations": 519
+    },
+    {
+      "key": "mariposa_tronadora_gris",
+      "common_name": "Mariposa tronadora gris",
+      "scientific_name": "Hamadryas februa",
+      "query": "Hamadryas februa",
+      "inat_taxon_id": 148742,
+      "iconic_taxon": "Insecta",
+      "observations": 494
+    },
+    {
+      "key": "zorra_gris",
+      "common_name": "Zorra gris",
+      "scientific_name": "Urocyon cinereoargenteus",
+      "query": "Urocyon cinereoargenteus",
+      "inat_taxon_id": 42076,
+      "iconic_taxon": "Mammalia",
+      "observations": 492
+    },
+    {
+      "key": "coati",
+      "common_name": "Coatí",
+      "scientific_name": "Nasua narica",
+      "query": "Nasua narica",
+      "inat_taxon_id": 41673,
+      "iconic_taxon": "Mammalia",
+      "observations": 482
+    },
+    {
+      "key": "murcielago_frutero",
+      "common_name": "Murciélago frutero",
+      "scientific_name": "Artibeus jamaicensis",
+      "query": "Artibeus jamaicensis",
+      "inat_taxon_id": 41005,
+      "iconic_taxon": "Mammalia",
+      "observations": 461
+    },
+    {
+      "key": "venado_de_cola_blanca",
+      "common_name": "Venado de cola blanca",
+      "scientific_name": "Odocoileus virginianus",
+      "query": "Odocoileus virginianus",
+      "inat_taxon_id": 42223,
+      "iconic_taxon": "Mammalia",
+      "observations": 460
+    },
+    {
+      "key": "arana_tejedora_espinosa",
+      "common_name": "Araña tejedora espinosa",
+      "scientific_name": "Gasteracantha cancriformis",
+      "query": "Gasteracantha cancriformis",
+      "inat_taxon_id": 49540,
+      "iconic_taxon": "Arachnida",
+      "observations": 455
+    },
+    {
+      "key": "rana_leopardo",
+      "common_name": "Rana leopardo",
+      "scientific_name": "Lithobates brownorum",
+      "query": "Lithobates brownorum",
+      "inat_taxon_id": 70725,
+      "iconic_taxon": "Amphibia",
+      "observations": 449
+    },
+    {
+      "key": "mariposa_blanca_de_borde_anaranjado",
+      "common_name": "Mariposa blanca de borde anaranjado",
+      "scientific_name": "Mestra amymone",
+      "query": "Mestra amymone",
+      "inat_taxon_id": 148560,
+      "iconic_taxon": "Insecta",
+      "observations": 412
+    },
+    {
+      "key": "alacran_cafe_esbelto",
+      "common_name": "Alacrán café esbelto",
+      "scientific_name": "Centruroides gracilis",
+      "query": "Centruroides gracilis",
+      "inat_taxon_id": 199925,
+      "iconic_taxon": "Arachnida",
+      "observations": 407
+    },
+    {
+      "key": "rana_cabeza_de_pala",
+      "common_name": "Rana cabeza de pala",
+      "scientific_name": "Triprion petasatus",
+      "query": "Triprion petasatus",
+      "inat_taxon_id": 24436,
+      "iconic_taxon": "Amphibia",
+      "observations": 392
+    },
+    {
+      "key": "huico_yucateco",
+      "common_name": "Huico yucateco",
+      "scientific_name": "Aspidoscelis angusticeps",
+      "query": "Aspidoscelis angusticeps",
+      "inat_taxon_id": 73650,
+      "iconic_taxon": "Reptilia",
+      "observations": 384
+    },
+    {
+      "key": "anolis_liso_del_sureste",
+      "common_name": "anolis liso del sureste",
+      "scientific_name": "Anolis rodriguezii",
+      "query": "Anolis rodriguezii",
+      "inat_taxon_id": 539334,
+      "iconic_taxon": "Reptilia",
+      "observations": 370
+    },
+    {
+      "key": "lagartija_espinosa_azul",
+      "common_name": "Lagartija espinosa azul",
+      "scientific_name": "Sceloporus serrifer",
+      "query": "Sceloporus serrifer",
+      "inat_taxon_id": 36178,
+      "iconic_taxon": "Reptilia",
+      "observations": 356
+    },
+    {
+      "key": "arana_saltarina_gris_de_pared",
+      "common_name": "Araña saltarina gris de pared",
+      "scientific_name": "Menemerus bivittatus",
+      "query": "Menemerus bivittatus",
+      "inat_taxon_id": 68062,
+      "iconic_taxon": "Arachnida",
+      "observations": 330
+    },
+    {
+      "key": "mariposa_de_alas_purpura_oscura",
+      "common_name": "Mariposa de alas púrpura oscura",
+      "scientific_name": "Eunica monima",
+      "query": "Eunica monima",
+      "inat_taxon_id": 148562,
+      "iconic_taxon": "Insecta",
+      "observations": 330
+    },
+    {
+      "key": "avispa_mexicana_de_miel",
+      "common_name": "Avispa mexicana de miel",
+      "scientific_name": "Brachygastra mellifica",
+      "query": "Brachygastra mellifica",
+      "inat_taxon_id": 154721,
+      "iconic_taxon": "Insecta",
+      "observations": 327
+    },
+    {
+      "key": "mantis_tropical",
+      "common_name": "Mantis tropical",
+      "scientific_name": "Phasmomantis sumichrasti",
+      "query": "Phasmomantis sumichrasti",
+      "inat_taxon_id": 480065,
+      "iconic_taxon": "Insecta",
+      "observations": 327
+    },
+    {
+      "key": "tortuga_mojina_de_monte",
+      "common_name": "Tortuga mojina de monte",
+      "scientific_name": "Rhinoclemmys areolata",
+      "query": "Rhinoclemmys areolata",
+      "inat_taxon_id": 39941,
+      "iconic_taxon": "Reptilia",
+      "observations": 323
+    },
+    {
+      "key": "alacran_yucateco_de_la_corteza",
+      "common_name": "Alacrán yucateco de la corteza",
+      "scientific_name": "Centruroides ochraceus",
+      "query": "Centruroides ochraceus",
+      "inat_taxon_id": 296843,
+      "iconic_taxon": "Arachnida",
+      "observations": 312
+    },
+    {
+      "key": "mariposa_pasionaria_motas_blancas",
+      "common_name": "Mariposa pasionaria motas blancas",
+      "scientific_name": "Dione vanillae",
+      "query": "Dione vanillae",
+      "inat_taxon_id": 49150,
+      "iconic_taxon": "Insecta",
+      "observations": 292
+    },
+    {
+      "key": "rayadora_de_bandas_negras",
+      "common_name": "Rayadora de bandas negras",
+      "scientific_name": "Erythrodiplax umbrata",
+      "query": "Erythrodiplax umbrata",
+      "inat_taxon_id": 50342,
+      "iconic_taxon": "Insecta",
+      "observations": 291
+    },
+    {
+      "key": "rana_chirriadora_caribena",
+      "common_name": "Rana chirriadora caribeña",
+      "scientific_name": "Eleutherodactylus planirostris",
+      "query": "Eleutherodactylus planirostris",
+      "inat_taxon_id": 22631,
+      "iconic_taxon": "Amphibia",
+      "observations": 290
+    },
+    {
+      "key": "abeja_zopilote_sin_aguijon",
+      "common_name": "Abeja zopilote sin aguijón",
+      "scientific_name": "Frieseomelitta nigra",
+      "query": "Frieseomelitta nigra",
+      "inat_taxon_id": 500846,
+      "iconic_taxon": "Insecta",
+      "observations": 290
+    },
+    {
+      "key": "rana_termitera",
+      "common_name": "Rana termitera",
+      "scientific_name": "Hypopachus variolosus",
+      "query": "Hypopachus variolosus",
+      "inat_taxon_id": 25185,
+      "iconic_taxon": "Amphibia",
+      "observations": 287
+    },
+    {
+      "key": "escarabajo_cinturon_dorado",
+      "common_name": "Escarabajo cinturón dorado",
+      "scientific_name": "Calosoma aurocinctum",
+      "query": "Calosoma aurocinctum",
+      "inat_taxon_id": 268299,
+      "iconic_taxon": "Insecta",
+      "observations": 285
+    },
+    {
+      "key": "avispa_melifera_de_cinturon_blanco",
+      "common_name": "Avispa melífera de cinturón blanco",
+      "scientific_name": "Polybia plebeja",
+      "query": "Polybia plebeja",
+      "inat_taxon_id": 1363537,
+      "iconic_taxon": "Insecta",
+      "observations": 279
+    },
+    {
+      "key": "arana_manchada_de_jardin",
+      "common_name": "Araña manchada de jardín",
+      "scientific_name": "Neoscona oaxacensis",
+      "query": "Neoscona oaxacensis",
+      "inat_taxon_id": 123713,
+      "iconic_taxon": "Arachnida",
+      "observations": 277
+    },
+    {
+      "key": "mariposa_de_puntas_naranjas",
+      "common_name": "Mariposa de Puntas Naranjas",
+      "scientific_name": "Eurema proterpia",
+      "query": "Eurema proterpia",
+      "inat_taxon_id": 144188,
+      "iconic_taxon": "Insecta",
+      "observations": 271
+    },
+    {
+      "key": "mariposa_sedosa_de_medias_lunas_rojas",
+      "common_name": "Mariposa Sedosa de Medias Lunas Rojas",
+      "scientific_name": "Strymon rufofusca",
+      "query": "Strymon rufofusca",
+      "inat_taxon_id": 194335,
+      "iconic_taxon": "Insecta",
+      "observations": 271
+    },
+    {
+      "key": "hormiga_cazadora_gigante",
+      "common_name": "Hormiga cazadora gigante",
+      "scientific_name": "Neoponera villosa",
+      "query": "Neoponera villosa",
+      "inat_taxon_id": 423659,
+      "iconic_taxon": "Insecta",
+      "observations": 270
+    },
+    {
+      "key": "culebra_perico_mexicana",
+      "common_name": "Culebra perico mexicana",
+      "scientific_name": "Leptophis mexicanus",
+      "query": "Leptophis mexicanus",
+      "inat_taxon_id": 29705,
+      "iconic_taxon": "Reptilia",
+      "observations": 262
+    }
+  ]
+}
