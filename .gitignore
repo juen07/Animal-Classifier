@@ -6,14 +6,19 @@ __pycache__/
 .pytest_cache/
 
 # Artefactos generados por el pipeline
-data/
-models/
+data/*
 runs/
 outputs/
 *.db
 
 # Pesos de modelos descargados/entrenados
 *.pt
+models/*
+
+# Excepciones: el modelo entrenado y su catalogo SI se versionan, y deben ir
+# siempre juntos (el .pt guarda indices de clase y el catalogo sus nombres).
+!data/species_catalog.json
+!models/yucatan_best.pt
 
 # Sistema
 .DS_Store

@@ -9,9 +9,12 @@ veterinaria local.
 
 ## ¿Qué hace este proyecto?
 
+- **Interfaz web local**: subes una foto en el navegador y el análisis se
+  dispara automáticamente, con la imagen anotada y una ficha por animal.
 - **Registra especies automáticamente** desde la API de
   [iNaturalist](https://www.inaturalist.org/): toma las especies animales más
-  observadas en Yucatán y arma con ellas el catálogo del sistema.
+  observadas en Yucatán (insectos, arácnidos, anfibios, reptiles y mamíferos)
+  y arma con ellas el catálogo del sistema.
 - **Recolecta y cura el dataset** solo: descarga fotos verificadas de cada
   especie y purga con `Pillow` los archivos corruptos, inválidos o muy pequeños.
 - **Entrena un detector de objetos** (YOLO / `ultralytics`) mediante fine-tuning
@@ -46,31 +49,22 @@ uv sync
 
 > Cualquier librería nueva se añade con `uv add <paquete>` (no uses `pip`).
 
-### 2. Probar rápido (sin internet, con datos sintéticos)
-
-La forma más rápida de ver el sistema completo funcionando de extremo a extremo:
+### 2. Abrir la interfaz web (forma recomendada)
 
 ```bash
-uv run python main.py pipeline --use-sample --per-species 18 --epochs 20
+uv run python main.py serve
 ```
 
-### 3. Uso real (fotos reales de Yucatán)
+Abre **<http://127.0.0.1:8000>**, arrastra o selecciona una imagen y el análisis
+**se ejecuta automáticamente al cargarla**. Verás la imagen con los cuadros
+delimitadores y, al lado, una ficha por cada animal: nivel de riesgo con color,
+Top-3 de especies y la información veterinaria (o el mensaje de la regla
+estricta).
 
-```bash
-uv run python main.py discover --top 50                 # 1. registrar especies (iNaturalist)
-uv run python main.py scrape --images-per-species 60    # 2. descargar y curar imágenes
-uv run python main.py dataset                            # 3. auto-etiquetar + dataset YOLO
-uv run python main.py train --epochs 60                  # 4. fine-tuning del modelo
-uv run python main.py detect ruta/a/mi_foto.jpg          # 5. analizar una imagen
-```
+El repositorio ya incluye un **modelo entrenado** (`models/yucatan_best.pt`), así
+que la interfaz funciona sin entrenar nada.
 
-O todo junto en un solo comando:
-
-```bash
-uv run python main.py pipeline --discover --top 50
-```
-
-### 4. Analizar tu propia imagen (con el modelo ya entrenado)
+### 3. Analizar desde la terminal
 
 ```bash
 uv run python main.py detect ruta/a/mi_foto.jpg
@@ -78,6 +72,26 @@ uv run python main.py detect ruta/a/mi_foto.jpg
 
 El reporte se imprime en consola y la imagen anotada se guarda en
 `outputs/mi_foto_analizado.jpg`.
+
+### 4. Reentrenar con tus propios parámetros (opcional)
+
+```bash
+uv run python main.py discover --top 50                 # 1. registrar especies (iNaturalist)
+uv run python main.py scrape --images-per-species 60    # 2. descargar y curar imágenes
+uv run python main.py dataset                            # 3. auto-etiquetar + dataset YOLO
+uv run python main.py train --epochs 60                  # 4. fine-tuning del modelo
+```
+
+O todo junto: `uv run python main.py pipeline --discover --top 50`.
+
+Si tienes GPU, el código la detecta solo y puedes subir `--epochs` e `--imgsz`
+para mejorar bastante la precisión.
+
+También puedes probar el flujo completo **sin internet** con datos sintéticos:
+
+```bash
+uv run python main.py pipeline --use-sample --per-species 18 --epochs 20
+```
 
 **Ejemplo de salida:**
 
@@ -115,9 +129,10 @@ uv run python main.py <comando> [opciones]
 | `dataset` | Construye el dataset YOLO (auto-etiquetado + split). |
 | `train` | Fine-tuning del modelo YOLO. |
 | `detect <img>` | Analiza una imagen y exporta el resultado. |
+| `serve` | Levanta la interfaz web en `http://127.0.0.1:8000`. |
 | `pipeline` | Ejecuta todo el flujo de extremo a extremo. |
 
-Opciones útiles: `--top`, `--source`, `--epochs`, `--imgsz`, `--batch`,
+Opciones útiles: `--top`, `--taxa`, `--source`, `--epochs`, `--imgsz`, `--batch`,
 `--conf`, `--iou`, `--topk`, `--images-per-species`. Ayuda de cada comando:
 
 ```bash
@@ -150,14 +165,31 @@ En lugar de una lista fija, el catálogo se **genera automáticamente**:
 ```bash
 uv run python main.py discover --top 50            # estado de Yucatán (place_id 67478)
 uv run python main.py discover --place "Quintana Roo" --place-id 0 --top 30
+uv run python main.py discover --taxa insectos,ranas --top 30
 ```
 
-Consulta el reino Animalia (`taxon_id=1`) por región, toma las **Top-N especies
-más observadas** y guarda el catálogo en `data/species_catalog.json`. A partir de
-ahí **todo el pipeline usa ese catálogo** (si el archivo no existe, se usa un
-catálogo por defecto de 10 especies). Al registrar, la base de datos se siembra:
-las especies con **ficha curada** (por nombre científico) reciben su información
-veterinaria; el resto queda como **placeholder** y dispara la regla estricta.
+Consulta iNaturalist por región, toma las **Top-N especies más observadas** y
+guarda el catálogo en `data/species_catalog.json`. A partir de ahí **todo el
+pipeline usa ese catálogo** (si el archivo no existe, se usa un catálogo por
+defecto de 10 especies). Al registrar, la base de datos se siembra: las especies
+con **ficha curada** (por nombre científico) reciben su información veterinaria;
+el resto queda como **placeholder** y dispara la regla estricta.
+
+**Grupos taxonómicos (`--taxa`).** Por defecto se registran
+`insectos,aracnidos,anfibios,reptiles,mamiferos`: la fauna que un perro puede
+encontrarse en parques y jardines. Se excluyen las **aves** a propósito, porque
+no representan riesgo de toxicidad y sólo diluirían el modelo. Alias
+disponibles: `insectos`, `aracnidos`, `anfibios`, `ranas`, `reptiles`,
+`mamiferos`, `aves`, `moluscos`, `animales` (todos), o IDs de iNaturalist.
+
+Las especies domésticas (perro, gato, vaca…) y el ser humano se filtran
+automáticamente del catálogo.
+
+**Sinónimos científicos.** iNaturalist usa taxonomía actualizada, así que las
+fichas veterinarias resuelven nombres antiguos: por ejemplo *Rhinella marina* →
+*Rhinella horribilis* (sapo gigante) y *Brachypelma vagans* → *Tliltocatl
+vagans*. Sin esto, el sapo gigante —el envenenamiento canino más común en
+Yucatán— caería erróneamente en la regla estricta.
 
 ### Fuentes de imágenes (`scrape --source`)
 
@@ -207,25 +239,54 @@ yucatan_vision/
 ├── dataset.py           # Auto-etiquetado + dataset YOLO + YAML
 ├── train.py             # Fine-tuning del detector YOLO
 ├── detect.py            # Inferencia multiobjeto, Top-3, DB e imagen anotada
+├── webapp.py            # Servidor FastAPI de la interfaz web
+├── static/index.html    # Página de la interfaz (carga de imagen + resultados)
 ├── logging_config.py    # Configuración de la bitácora de auditoría
 └── cli.py               # Interfaz de línea de comandos
 main.py                  # Punto de entrada
+models/yucatan_best.pt   # Modelo entrenado (incluido en el repo)
+data/species_catalog.json# Catálogo de especies (incluido, debe coincidir con el modelo)
 logs/                    # Bitácoras de auditoría generadas automáticamente
 ```
 
-Artefactos generados (ignorados por git): `data/`, `models/`, `runs/`, `outputs/`.
+Artefactos generados (ignorados por git): `data/raw/`, `data/dataset/`, `runs/`,
+`outputs/`.
+
+> **Importante:** el modelo y el catálogo van **siempre juntos**. El `.pt` guarda
+> índices de clase (0, 1, 2…) y los nombres viven en `species_catalog.json`; si
+> reentrenas con otro catálogo, sustituye ambos.
 
 ---
 
+## Modelo incluido
+
+El repositorio trae un modelo ya entrenado listo para usar:
+
+| Dato | Valor |
+| --- | --- |
+| Especies | 50 (insectos, arácnidos, anfibios, reptiles y mamíferos de Yucatán) |
+| Con ficha veterinaria | 22 (el resto aplica la regla estricta) |
+| Dataset | ~2 000 fotos reales de iNaturalist (40 por especie) |
+| Entrenamiento | YOLOv8n, 45 épocas, 416 px, CPU |
+| mAP50 global | 0.23 |
+
+Rendimiento observado en las especies de mayor riesgo: cocodrilo de pantano
+(99.8 % de confianza), sapo gigante (88 %), sapo costero (75 %). Mapache y coatí
+se confunden entre sí, aunque ambos comparten nivel de riesgo MEDIO.
+
 ## Alcance y limitaciones
 
-- Es un detector de **conjunto cerrado**: reconoce solo las especies registradas
-  (top 50 por defecto). Subir `--top` amplía la cobertura, a costa de más datos y
+- Es un detector de **conjunto cerrado**: reconoce solo las 50 especies
+  registradas. Subir `--top` amplía la cobertura, a costa de más datos y
   entrenamiento.
+- La precisión es de **nivel demostración**. El mAP50 de 0.23 refleja un dataset
+  pequeño, etiquetado automático débil y entrenamiento en CPU; las especies
+  visualmente distintivas funcionan bien y las parecidas entre sí se confunden.
 - La **toxicidad** solo se reporta para especies con ficha curada; el resto cae
   en la regla estricta hasta que un especialista la complete (ninguna API aporta
   información veterinaria de toxicidad canina).
-- La calidad de detección depende del tamaño del dataset y del número de épocas.
+- La información veterinaria es **orientativa y educativa**; no sustituye la
+  valoración de un profesional.
 
 ---
 

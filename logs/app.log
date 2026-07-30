@@ -275,3 +275,289 @@ FileNotFoundError: No existe la imagen: outputs/no_existe.jpg
 2026-07-29 04:06:51 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
 2026-07-29 04:06:51 — [INFO] Base de datos sembrada desde el catalogo: 1 fichas curadas, 49 placeholders (regla estricta)
 2026-07-29 04:06:51 — [INFO] Comando 'discover' finalizado correctamente
+2026-07-30 01:51:27 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 01:51:27 — [INFO] Ejecutando comando 'discover'
+2026-07-30 01:51:27 — [INFO] Descubriendo Top-50 especies (place_id=67478, taxa=47158,47119,20978,26036,40151) en iNaturalist
+2026-07-30 01:51:28 — [INFO] Especie domestica/humana omitida del catalogo: "Canis familiaris"
+2026-07-30 01:51:28 — [INFO] Descubiertas 50 especies
+2026-07-30 01:51:28 — [INFO] Catalogo de 50 especies guardado en '/workspace/data/species_catalog.json'
+2026-07-30 01:51:28 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-30 01:51:28 — [INFO] Base de datos sembrada desde el catalogo: 22 fichas curadas, 28 placeholders (regla estricta)
+2026-07-30 01:51:28 — [INFO] Comando 'discover' finalizado correctamente
+2026-07-30 01:51:28 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 01:51:28 — [INFO] Ejecutando comando 'info'
+2026-07-30 01:51:28 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-30 01:51:28 — [INFO] Base de datos sembrada desde el catalogo: 22 fichas curadas, 28 placeholders (regla estricta)
+2026-07-30 01:51:28 — [WARNING] Especie "abaniquillo_pardo_del_caribe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "besucona_asiatica" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "lagartija_espinosa_de_puntos_amarillos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "chicopipe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "polilla_de_lineas_punteadas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_lunita_palida" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "geco_yucateco_de_bandas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_tronadora_gris" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_leopardo" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_blanca_de_borde_anaranjado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_cabeza_de_pala" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "huico_yucateco" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "anolis_liso_del_sureste" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "lagartija_espinosa_azul" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "arana_saltarina_gris_de_pared" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_de_alas_purpura_oscura" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mantis_tropical" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "tortuga_mojina_de_monte" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_pasionaria_motas_blancas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rayadora_de_bandas_negras" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_chirriadora_caribena" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "abeja_zopilote_sin_aguijon" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_termitera" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "escarabajo_cinturon_dorado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "arana_manchada_de_jardin" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_de_puntas_naranjas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_sedosa_de_medias_lunas_rojas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "culebra_perico_mexicana" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "abaniquillo_pardo_del_caribe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "besucona_asiatica" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "lagartija_espinosa_de_puntos_amarillos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "chicopipe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "polilla_de_lineas_punteadas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_lunita_palida" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "geco_yucateco_de_bandas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_tronadora_gris" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_leopardo" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_blanca_de_borde_anaranjado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_cabeza_de_pala" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "huico_yucateco" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "anolis_liso_del_sureste" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "lagartija_espinosa_azul" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "arana_saltarina_gris_de_pared" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_de_alas_purpura_oscura" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mantis_tropical" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "tortuga_mojina_de_monte" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_pasionaria_motas_blancas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rayadora_de_bandas_negras" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_chirriadora_caribena" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "abeja_zopilote_sin_aguijon" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "rana_termitera" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "escarabajo_cinturon_dorado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "arana_manchada_de_jardin" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_de_puntas_naranjas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "mariposa_sedosa_de_medias_lunas_rojas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [WARNING] Especie "culebra_perico_mexicana" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:51:28 — [INFO] Comando 'info' finalizado correctamente
+2026-07-30 01:51:54 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 01:51:54 — [INFO] Ejecutando comando 'scrape'
+2026-07-30 01:51:54 — [INFO] Inicio de recoleccion (source=inat): 50 especies, 40 imagenes objetivo/especie
+2026-07-30 01:51:54 — [INFO] Descargando "iguana_negra_de_cola_espinosa" desde iNaturalist (taxon=35303)
+2026-07-30 01:52:02 — [INFO] Especie "iguana_negra_de_cola_espinosa": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:02 — [INFO] Descargando "sapo_costero" desde iNaturalist (taxon=65860)
+2026-07-30 01:52:09 — [INFO] Especie "sapo_costero": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:09 — [INFO] Descargando "abaniquillo_pardo_del_caribe" desde iNaturalist (taxon=116461)
+2026-07-30 01:52:16 — [INFO] Especie "abaniquillo_pardo_del_caribe": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:16 — [INFO] Descargando "abeja_melifera_europea" desde iNaturalist (taxon=47219)
+2026-07-30 01:52:23 — [INFO] Especie "abeja_melifera_europea": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:23 — [INFO] Descargando "cocodrilo_de_pantano" desde iNaturalist (taxon=26074)
+2026-07-30 01:52:31 — [INFO] Especie "cocodrilo_de_pantano": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:31 — [INFO] Descargando "besucona_asiatica" desde iNaturalist (taxon=51940)
+2026-07-30 01:52:38 — [INFO] Especie "besucona_asiatica": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:38 — [INFO] Descargando "lagartija_espinosa_de_puntos_amarillos" desde iNaturalist (taxon=73942)
+2026-07-30 01:52:46 — [INFO] Especie "lagartija_espinosa_de_puntos_amarillos": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:46 — [INFO] Descargando "mazacuata" desde iNaturalist (taxon=539399)
+2026-07-30 01:52:54 — [INFO] Especie "mazacuata": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:52:54 — [INFO] Descargando "ardilla_yucateca" desde iNaturalist (taxon=46003)
+2026-07-30 01:53:03 — [INFO] Especie "ardilla_yucateca": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:03 — [INFO] Descargando "rana_arboricola_mexicana" desde iNaturalist (taxon=24277)
+2026-07-30 01:53:10 — [INFO] Especie "rana_arboricola_mexicana": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:10 — [INFO] Descargando "toloque_rayado" desde iNaturalist (taxon=33118)
+2026-07-30 01:53:18 — [INFO] Especie "toloque_rayado": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:18 — [INFO] Descargando "chicopipe" desde iNaturalist (taxon=270991)
+2026-07-30 01:53:26 — [INFO] Especie "chicopipe": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:26 — [INFO] Descargando "tarantula_trasero_oxidado_de_yucatan" desde iNaturalist (taxon=1042039)
+2026-07-30 01:53:35 — [INFO] Especie "tarantula_trasero_oxidado_de_yucatan": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:35 — [INFO] Descargando "sapo_gigante" desde iNaturalist (taxon=517119)
+2026-07-30 01:53:42 — [INFO] Especie "sapo_gigante": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:42 — [INFO] Descargando "mapache" desde iNaturalist (taxon=41663)
+2026-07-30 01:53:50 — [INFO] Especie "mapache": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:50 — [INFO] Descargando "polilla_de_lineas_punteadas" desde iNaturalist (taxon=228899)
+2026-07-30 01:53:58 — [INFO] Especie "polilla_de_lineas_punteadas": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:53:58 — [INFO] Descargando "polilla_bruja" desde iNaturalist (taxon=61503)
+2026-07-30 01:54:07 — [INFO] Especie "polilla_bruja": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:07 — [INFO] Descargando "mariposa_lunita_palida" desde iNaturalist (taxon=194134)
+2026-07-30 01:54:14 — [INFO] Especie "mariposa_lunita_palida": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:14 — [INFO] Descargando "geco_yucateco_de_bandas" desde iNaturalist (taxon=33384)
+2026-07-30 01:54:22 — [INFO] Especie "geco_yucateco_de_bandas": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:22 — [INFO] Descargando "mariposa_tronadora_gris" desde iNaturalist (taxon=148742)
+2026-07-30 01:54:31 — [INFO] Especie "mariposa_tronadora_gris": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:31 — [INFO] Descargando "zorra_gris" desde iNaturalist (taxon=42076)
+2026-07-30 01:54:38 — [INFO] Especie "zorra_gris": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:38 — [INFO] Descargando "coati" desde iNaturalist (taxon=41673)
+2026-07-30 01:54:46 — [INFO] Especie "coati": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:46 — [INFO] Descargando "murcielago_frutero" desde iNaturalist (taxon=41005)
+2026-07-30 01:54:54 — [INFO] Especie "murcielago_frutero": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:54:54 — [INFO] Descargando "venado_de_cola_blanca" desde iNaturalist (taxon=42223)
+2026-07-30 01:55:01 — [INFO] Especie "venado_de_cola_blanca": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:01 — [INFO] Descargando "arana_tejedora_espinosa" desde iNaturalist (taxon=49540)
+2026-07-30 01:55:05 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 01:55:05 — [INFO] Ejecutando comando 'serve'
+2026-07-30 01:55:06 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-30 01:55:06 — [INFO] Base de datos sembrada desde el catalogo: 22 fichas curadas, 28 placeholders (regla estricta)
+2026-07-30 01:55:06 — [INFO] Servidor web iniciado con modelo entrenado disponible
+2026-07-30 01:55:08 — [INFO] Especie "arana_tejedora_espinosa": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:08 — [INFO] Descargando "rana_leopardo" desde iNaturalist (taxon=70725)
+2026-07-30 01:55:16 — [INFO] Especie "rana_leopardo": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:16 — [INFO] Descargando "mariposa_blanca_de_borde_anaranjado" desde iNaturalist (taxon=148560)
+2026-07-30 01:55:24 — [INFO] Especie "mariposa_blanca_de_borde_anaranjado": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:24 — [INFO] Descargando "alacran_cafe_esbelto" desde iNaturalist (taxon=199925)
+2026-07-30 01:55:30 — [WARNING] Especie "abaniquillo_pardo_del_caribe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "besucona_asiatica" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "lagartija_espinosa_de_puntos_amarillos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "chicopipe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "polilla_de_lineas_punteadas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_lunita_palida" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "geco_yucateco_de_bandas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_tronadora_gris" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "rana_leopardo" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_blanca_de_borde_anaranjado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "rana_cabeza_de_pala" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "huico_yucateco" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "anolis_liso_del_sureste" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "lagartija_espinosa_azul" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "arana_saltarina_gris_de_pared" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_de_alas_purpura_oscura" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mantis_tropical" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "tortuga_mojina_de_monte" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_pasionaria_motas_blancas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "rayadora_de_bandas_negras" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "rana_chirriadora_caribena" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "abeja_zopilote_sin_aguijon" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "rana_termitera" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "escarabajo_cinturon_dorado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "arana_manchada_de_jardin" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_de_puntas_naranjas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "mariposa_sedosa_de_medias_lunas_rojas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:30 — [WARNING] Especie "culebra_perico_mexicana" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 01:55:31 — [INFO] Especie "alacran_cafe_esbelto": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:31 — [INFO] Descargando "rana_cabeza_de_pala" desde iNaturalist (taxon=24436)
+2026-07-30 01:55:39 — [INFO] Especie "rana_cabeza_de_pala": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:39 — [INFO] Descargando "huico_yucateco" desde iNaturalist (taxon=73650)
+2026-07-30 01:55:45 — [INFO] Imagen recibida desde la interfaz web: "mariposa_blanca_de_borde_anaranjado_0039.jpg" -> "/workspace/outputs/uploads/52dc6881df6e4380bf4fcedf84e38ad3.jpg"
+2026-07-30 01:55:45 — [INFO] Analisis de imagen iniciado: "/workspace/outputs/uploads/52dc6881df6e4380bf4fcedf84e38ad3.jpg"
+2026-07-30 01:55:46 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-30 01:55:47 — [WARNING] No se detectaron animales en "/workspace/outputs/uploads/52dc6881df6e4380bf4fcedf84e38ad3.jpg"
+2026-07-30 01:55:47 — [INFO] Imagen anotada exportada en "/workspace/outputs/52dc6881df6e4380bf4fcedf84e38ad3_analizado.jpg"
+2026-07-30 01:55:47 — [WARNING] Archivo rechazado por formato no valido: "x.txt"
+2026-07-30 01:55:47 — [INFO] Especie "huico_yucateco": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:47 — [INFO] Descargando "anolis_liso_del_sureste" desde iNaturalist (taxon=539334)
+2026-07-30 01:55:54 — [INFO] Especie "anolis_liso_del_sureste": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:55:54 — [INFO] Descargando "lagartija_espinosa_azul" desde iNaturalist (taxon=36178)
+2026-07-30 01:56:02 — [INFO] Especie "lagartija_espinosa_azul": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:02 — [INFO] Descargando "arana_saltarina_gris_de_pared" desde iNaturalist (taxon=68062)
+2026-07-30 01:56:10 — [INFO] Especie "arana_saltarina_gris_de_pared": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:10 — [INFO] Descargando "mariposa_de_alas_purpura_oscura" desde iNaturalist (taxon=148562)
+2026-07-30 01:56:19 — [INFO] Especie "mariposa_de_alas_purpura_oscura": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:19 — [INFO] Descargando "avispa_mexicana_de_miel" desde iNaturalist (taxon=154721)
+2026-07-30 01:56:27 — [INFO] Especie "avispa_mexicana_de_miel": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:27 — [INFO] Descargando "mantis_tropical" desde iNaturalist (taxon=480065)
+2026-07-30 01:56:35 — [INFO] Especie "mantis_tropical": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:35 — [INFO] Descargando "tortuga_mojina_de_monte" desde iNaturalist (taxon=39941)
+2026-07-30 01:56:43 — [INFO] Especie "tortuga_mojina_de_monte": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:43 — [INFO] Descargando "alacran_yucateco_de_la_corteza" desde iNaturalist (taxon=296843)
+2026-07-30 01:56:51 — [INFO] Especie "alacran_yucateco_de_la_corteza": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:51 — [INFO] Descargando "mariposa_pasionaria_motas_blancas" desde iNaturalist (taxon=49150)
+2026-07-30 01:56:59 — [INFO] Especie "mariposa_pasionaria_motas_blancas": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:56:59 — [INFO] Descargando "rayadora_de_bandas_negras" desde iNaturalist (taxon=50342)
+2026-07-30 01:57:07 — [INFO] Especie "rayadora_de_bandas_negras": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:07 — [INFO] Descargando "rana_chirriadora_caribena" desde iNaturalist (taxon=22631)
+2026-07-30 01:57:15 — [INFO] Especie "rana_chirriadora_caribena": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:15 — [INFO] Descargando "abeja_zopilote_sin_aguijon" desde iNaturalist (taxon=500846)
+2026-07-30 01:57:23 — [INFO] Especie "abeja_zopilote_sin_aguijon": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:23 — [INFO] Descargando "rana_termitera" desde iNaturalist (taxon=25185)
+2026-07-30 01:57:30 — [INFO] Especie "rana_termitera": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:30 — [INFO] Descargando "escarabajo_cinturon_dorado" desde iNaturalist (taxon=268299)
+2026-07-30 01:57:39 — [INFO] Especie "escarabajo_cinturon_dorado": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:39 — [INFO] Descargando "avispa_melifera_de_cinturon_blanco" desde iNaturalist (taxon=1363537)
+2026-07-30 01:57:47 — [INFO] Especie "avispa_melifera_de_cinturon_blanco": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:47 — [INFO] Descargando "arana_manchada_de_jardin" desde iNaturalist (taxon=123713)
+2026-07-30 01:57:55 — [INFO] Especie "arana_manchada_de_jardin": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:57:55 — [INFO] Descargando "mariposa_de_puntas_naranjas" desde iNaturalist (taxon=144188)
+2026-07-30 01:58:01 — [INFO] Especie "mariposa_de_puntas_naranjas": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:58:01 — [INFO] Descargando "mariposa_sedosa_de_medias_lunas_rojas" desde iNaturalist (taxon=194335)
+2026-07-30 01:58:09 — [INFO] Especie "mariposa_sedosa_de_medias_lunas_rojas": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:58:09 — [INFO] Descargando "hormiga_cazadora_gigante" desde iNaturalist (taxon=423659)
+2026-07-30 01:58:16 — [INFO] Especie "hormiga_cazadora_gigante": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:58:16 — [INFO] Descargando "culebra_perico_mexicana" desde iNaturalist (taxon=29705)
+2026-07-30 01:58:22 — [INFO] Especie "culebra_perico_mexicana": 40 imagenes validas, 0 purgadas (corruptas/invalidas)
+2026-07-30 01:58:22 — [INFO] Recoleccion finalizada: 2000 imagenes validas en total
+2026-07-30 01:58:22 — [INFO] Comando 'scrape' finalizado correctamente
+2026-07-30 01:58:23 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 01:58:23 — [INFO] Ejecutando comando 'dataset'
+2026-07-30 01:58:23 — [INFO] Construccion de dataset iniciada (raw=/workspace/data/raw)
+2026-07-30 01:58:24 — [INFO] Auto-etiquetado habilitado con modelo base 'yolov8n.pt'
+2026-07-30 01:59:21 — [INFO] Dataset construido: 1600 train / 400 val, 50 clases -> /workspace/data/dataset/yucatan.yaml
+2026-07-30 01:59:21 — [INFO] Comando 'dataset' finalizado correctamente
+2026-07-30 01:59:21 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 01:59:21 — [INFO] Ejecutando comando 'train'
+2026-07-30 01:59:22 — [INFO] Inicio de fine-tuning: modelo base='yolov8n.pt', device=cpu, epochs=45, imgsz=416, batch=16
+2026-07-30 03:04:25 — [INFO] Fine-tuning finalizado. Mejor modelo copiado a '/workspace/models/yucatan_best.pt'
+2026-07-30 03:04:25 — [INFO] Comando 'train' finalizado correctamente
+2026-07-30 03:06:49 — [INFO] Comando 'serve' finalizado correctamente
+2026-07-30 03:07:33 — [INFO] Bitacora de auditoria inicializada -> "/workspace/logs/app.log"
+2026-07-30 03:07:33 — [INFO] Ejecutando comando 'serve'
+2026-07-30 03:07:33 — [INFO] Base de datos veterinaria inicializada en "/workspace/data/veterinaria.db"
+2026-07-30 03:07:33 — [INFO] Base de datos sembrada desde el catalogo: 22 fichas curadas, 28 placeholders (regla estricta)
+2026-07-30 03:07:33 — [INFO] Servidor web iniciado con modelo entrenado disponible
+2026-07-30 03:08:03 — [WARNING] Especie "abaniquillo_pardo_del_caribe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "besucona_asiatica" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "lagartija_espinosa_de_puntos_amarillos" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "chicopipe" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "polilla_de_lineas_punteadas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_lunita_palida" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "geco_yucateco_de_bandas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_tronadora_gris" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "rana_leopardo" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_blanca_de_borde_anaranjado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "rana_cabeza_de_pala" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "huico_yucateco" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "anolis_liso_del_sureste" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "lagartija_espinosa_azul" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "arana_saltarina_gris_de_pared" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_de_alas_purpura_oscura" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mantis_tropical" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "tortuga_mojina_de_monte" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_pasionaria_motas_blancas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "rayadora_de_bandas_negras" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "rana_chirriadora_caribena" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "abeja_zopilote_sin_aguijon" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "rana_termitera" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "escarabajo_cinturon_dorado" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "arana_manchada_de_jardin" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_de_puntas_naranjas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "mariposa_sedosa_de_medias_lunas_rojas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:03 — [WARNING] Especie "culebra_perico_mexicana" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:11 — [INFO] Imagen recibida desde la interfaz web: "sapo_gigante_0000.jpg" -> "/workspace/outputs/uploads/aa9f32ad6a9147098b74ae47d0f0c83b.jpg"
+2026-07-30 03:08:11 — [INFO] Analisis de imagen iniciado: "/workspace/outputs/uploads/aa9f32ad6a9147098b74ae47d0f0c83b.jpg"
+2026-07-30 03:08:12 — [INFO] Modelo de inferencia cargado desde '/workspace/models/yucatan_best.pt'
+2026-07-30 03:08:13 — [INFO] Deteccion: sapo_gigante (88.4%) | riesgo=ALTO | bbox=(128,53,327,258)
+2026-07-30 03:08:13 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "/workspace/outputs/uploads/aa9f32ad6a9147098b74ae47d0f0c83b.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen anotada exportada en "/workspace/outputs/aa9f32ad6a9147098b74ae47d0f0c83b_analizado.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen recibida desde la interfaz web: "sapo_costero_0000.jpg" -> "/workspace/outputs/uploads/4e696fcf2ee042978bcf1a85eac5931d.jpg"
+2026-07-30 03:08:13 — [INFO] Analisis de imagen iniciado: "/workspace/outputs/uploads/4e696fcf2ee042978bcf1a85eac5931d.jpg"
+2026-07-30 03:08:13 — [INFO] Deteccion: sapo_costero (75.0%) | riesgo=ALTO | bbox=(0,1,500,374)
+2026-07-30 03:08:13 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "/workspace/outputs/uploads/4e696fcf2ee042978bcf1a85eac5931d.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen anotada exportada en "/workspace/outputs/4e696fcf2ee042978bcf1a85eac5931d_analizado.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen recibida desde la interfaz web: "cocodrilo_de_pantano_0000.jpg" -> "/workspace/outputs/uploads/434d86b263ff4b81b5de4d0c5d25ce3f.jpg"
+2026-07-30 03:08:13 — [INFO] Analisis de imagen iniciado: "/workspace/outputs/uploads/434d86b263ff4b81b5de4d0c5d25ce3f.jpg"
+2026-07-30 03:08:13 — [INFO] Deteccion: cocodrilo_de_pantano (99.8%) | riesgo=ALTO | bbox=(37,80,369,479)
+2026-07-30 03:08:13 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "/workspace/outputs/uploads/434d86b263ff4b81b5de4d0c5d25ce3f.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen anotada exportada en "/workspace/outputs/434d86b263ff4b81b5de4d0c5d25ce3f_analizado.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen recibida desde la interfaz web: "mapache_0000.jpg" -> "/workspace/outputs/uploads/9f2c01bf6d2c40df83b11870be1abba7.jpg"
+2026-07-30 03:08:13 — [INFO] Analisis de imagen iniciado: "/workspace/outputs/uploads/9f2c01bf6d2c40df83b11870be1abba7.jpg"
+2026-07-30 03:08:13 — [INFO] Deteccion: coati (80.7%) | riesgo=MEDIO | bbox=(135,186,223,267)
+2026-07-30 03:08:13 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "/workspace/outputs/uploads/9f2c01bf6d2c40df83b11870be1abba7.jpg"
+2026-07-30 03:08:13 — [INFO] Imagen anotada exportada en "/workspace/outputs/9f2c01bf6d2c40df83b11870be1abba7_analizado.jpg"
+2026-07-30 03:08:22 — [INFO] Imagen recibida desde la interfaz web: "mariposa_de_puntas_naranjas_0000.jpg" -> "/workspace/outputs/uploads/f1ea297615ff41d69a8432b63e8da456.jpg"
+2026-07-30 03:08:22 — [INFO] Analisis de imagen iniciado: "/workspace/outputs/uploads/f1ea297615ff41d69a8432b63e8da456.jpg"
+2026-07-30 03:08:22 — [WARNING] Especie "mariposa_de_puntas_naranjas" con campo de danos vacio -> regla estricta: "No hay registro de toxicidad hacia caninos"
+2026-07-30 03:08:22 — [INFO] Deteccion: mariposa_de_puntas_naranjas (94.1%) | riesgo=DESCONOCIDO | bbox=(175,23,434,266)
+2026-07-30 03:08:22 — [INFO] Analisis completado: 1 animal(es) detectado(s) en "/workspace/outputs/uploads/f1ea297615ff41d69a8432b63e8da456.jpg"
+2026-07-30 03:08:22 — [INFO] Imagen anotada exportada en "/workspace/outputs/f1ea297615ff41d69a8432b63e8da456_analizado.jpg"

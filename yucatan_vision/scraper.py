@@ -19,6 +19,8 @@ from .config import Species
 logger = logging.getLogger(__name__)
 
 VALID_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+# Formatos que Ultralytics acepta al entrenar; el resto se reconvierte a JPEG.
+SUPPORTED_FORMATS = {"JPEG", "PNG", "BMP", "WEBP", "MPO"}
 
 
 def _download_species(
@@ -90,8 +92,14 @@ def validate_and_purge(directory: Path, min_side: int) -> tuple[int, int]:
                 width, height = img.size
                 if min(width, height) < min_side:
                     raise ValueError("imagen demasiado pequena")
-                # Normaliza a RGB para descartar modos raros / corruptos.
-                img.convert("RGB")
+                if img.format not in SUPPORTED_FORMATS:
+                    # Formatos como GIF pasan la validacion de Pillow pero
+                    # Ultralytics los rechaza al entrenar: se reconvierten.
+                    rgb = img.convert("RGB")
+                    rgb.save(path, format="JPEG", quality=92)
+                else:
+                    # Normaliza a RGB para descartar modos raros / corruptos.
+                    img.convert("RGB")
             valid += 1
         except (UnidentifiedImageError, OSError, ValueError, SyntaxError) as exc:
             path.unlink(missing_ok=True)
