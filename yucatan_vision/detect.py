@@ -55,13 +55,24 @@ def _iou(a, b) -> float:
     return inter / union if union > 0 else 0.0
 
 
+# Cache de modelos ya cargados: evita releer el .pt de disco en cada analisis
+# (critico para la interfaz web, donde cada peticion invoca analyze_image).
+_MODEL_CACHE: dict[str, tuple[object, bool]] = {}
+
+
 def _load_model(model_path: Path | str | None):
-    """Carga el modelo entrenado; si no existe, cae al modelo base."""
+    """Carga el modelo entrenado (cacheado); si no existe, cae al modelo base."""
     from ultralytics import YOLO
 
     if model_path is None:
         model_path = config.TRAINED_MODEL
     model_path = Path(model_path)
+
+    cache_key = str(model_path)
+    cached = _MODEL_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+
     if not model_path.exists():
         print(
             f"[detect] Aviso: no se encontro '{model_path}'. Usando modelo base "
@@ -71,9 +82,23 @@ def _load_model(model_path: Path | str | None):
             "No se encontro el modelo entrenado '%s'; usando modelo base '%s'",
             model_path, config.BASE_MODEL,
         )
-        return YOLO(config.BASE_MODEL), False
-    logger.info("Modelo de inferencia cargado desde '%s'", model_path)
-    return YOLO(str(model_path)), True
+        result = (YOLO(config.BASE_MODEL), False)
+    else:
+        logger.info("Modelo de inferencia cargado desde '%s'", model_path)
+        result = (YOLO(str(model_path)), True)
+
+    _MODEL_CACHE[cache_key] = result
+    return result
+
+
+def clear_model_cache() -> None:
+    """Vacia el cache de modelos (util tras reentrenar)."""
+    _MODEL_CACHE.clear()
+
+
+def has_trained_model(model_path: Path | str | None = None) -> bool:
+    """Indica si existe un modelo entrenado propio (no el base de COCO)."""
+    return Path(model_path or config.TRAINED_MODEL).exists()
 
 
 def _class_name(model, cls_id: int, custom: bool) -> str:
