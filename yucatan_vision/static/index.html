@@ -39,6 +39,17 @@
   .zona span{color:var(--muted); font-size:13px}
   input[type=file]{display:none}
 
+  .control{
+    margin-top:16px; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:16px 18px;
+  }
+  .control .fila1{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px}
+  .control label{font-size:14px; font-weight:600}
+  .control .valor{font-size:13px; color:var(--accent); font-weight:600}
+  .control input[type=range]{width:100%; accent-color:var(--accent); cursor:pointer}
+  .control .extremos{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px}
+  .control .nota{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5}
+
   #cargando{display:none; text-align:center; padding:32px; color:var(--muted)}
   .spinner{
     width:28px; height:28px; margin:0 auto 12px; border:3px solid var(--line);
@@ -98,6 +109,21 @@
   </div>
   <input type="file" id="archivo" accept="image/*">
 
+  <div class="control">
+    <div class="fila1">
+      <label for="sensibilidad">Sensibilidad de detección</label>
+      <span class="valor" id="valorSens">Alta · umbral 0.15</span>
+    </div>
+    <input type="range" id="sensibilidad" min="5" max="50" step="5" value="15">
+    <div class="extremos">
+      <span>Más detecciones</span>
+      <span>Solo las más seguras</span>
+    </div>
+    <p class="nota">Sube la sensibilidad para encontrar animales pequeños como
+      alacranes e insectos; bájala si aparecen detecciones falsas. Al moverla,
+      la imagen ya cargada se vuelve a analizar sola.</p>
+  </div>
+
   <div id="cargando"><div class="spinner"></div>Analizando imagen…</div>
   <div id="error"></div>
 
@@ -126,6 +152,28 @@ const archivo = document.getElementById('archivo');
 const cargando = document.getElementById('cargando');
 const error = document.getElementById('error');
 const resultado = document.getElementById('resultado');
+const sensibilidad = document.getElementById('sensibilidad');
+const valorSens = document.getElementById('valorSens');
+
+let ultimoArchivo = null;   // permite reanalizar al mover la sensibilidad
+let temporizador = null;
+
+function conf() { return (sensibilidad.value / 100); }
+
+function etiquetaSens() {
+  const c = conf();
+  const nivel = c <= 0.10 ? 'Muy alta' : c <= 0.20 ? 'Alta' : c <= 0.35 ? 'Media' : 'Baja';
+  valorSens.textContent = `${nivel} · umbral ${c.toFixed(2)}`;
+}
+etiquetaSens();
+
+sensibilidad.addEventListener('input', () => {
+  etiquetaSens();
+  // Reanaliza la imagen ya cargada, con una pequeña espera para no saturar.
+  if (!ultimoArchivo) return;
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => analizar(ultimoArchivo), 350);
+});
 
 zona.addEventListener('click', () => archivo.click());
 zona.addEventListener('dragover', e => { e.preventDefault(); zona.classList.add('drag'); });
@@ -155,12 +203,13 @@ async function estado() {
 estado();
 
 async function analizar(file) {
+  ultimoArchivo = file;
   error.style.display = 'none';
-  resultado.style.display = 'none';
   cargando.style.display = 'block';
 
   const datos = new FormData();
   datos.append('imagen', file);
+  datos.append('conf', conf());
 
   try {
     const r = await fetch('/api/analizar', { method:'POST', body: datos });
@@ -182,11 +231,12 @@ function pintar(d) {
   fichas.innerHTML = '';
 
   if (d.total === 0) {
-    resumen.textContent = '';
+    resumen.textContent = `Sin detecciones con umbral ${d.conf}`;
     fichas.innerHTML = '<div class="vacio">No se detectaron animales en la imagen.<br>' +
-      'Prueba con otra foto o con el animal más visible en el encuadre.</div>';
+      'Sube la <b>sensibilidad</b> con el control de arriba, o prueba con una foto ' +
+      'donde el animal se vea más grande en el encuadre.</div>';
   } else {
-    resumen.textContent = `${d.total} animal(es) detectado(s) en "${d.archivo}"`;
+    resumen.textContent = `${d.total} animal(es) detectado(s) en "${d.archivo}" · umbral ${d.conf}`;
     d.detecciones.forEach((det, i) => {
       const color = COLORES[det.riesgo] || COLORES.DESCONOCIDO;
       const top3 = det.top3.map((t, j) =>
