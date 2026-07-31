@@ -17,7 +17,9 @@ import logging
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, UploadFile
+from dataclasses import replace
+
+from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 
 from . import config, database, detect
@@ -29,6 +31,12 @@ STATIC_DIR = Path(__file__).parent / "static"
 UPLOADS_DIR = config.OUTPUTS_DIR / "uploads"
 
 ALLOWED_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+
+# Umbral de confianza por defecto de la interfaz. Se usa un valor mas sensible
+# que el de la CLI porque varias especies pequenas (alacranes, insectos) tienen
+# un recall bajo y con 0.25 pasarian desapercibidas.
+DEFAULT_CONF = 0.15
+CONF_MIN, CONF_MAX = 0.01, 0.90
 
 app = FastAPI(title="Visión Yucatán", docs_url=None, redoc_url=None)
 
@@ -61,6 +69,7 @@ def estado() -> dict:
     return {
         "modelo_entrenado": detect.has_trained_model(),
         "ruta_modelo": str(config.TRAINED_MODEL),
+        "conf_por_defecto": DEFAULT_CONF,
         "especies": len(config.SPECIES),
         "con_ficha": sum(
             1
@@ -98,8 +107,16 @@ def _serializar(det: detect.Detection) -> dict:
 
 
 @app.post("/api/analizar")
-async def analizar(imagen: UploadFile = File(...)) -> JSONResponse:
-    """Recibe una imagen, la analiza y devuelve el reporte + imagen anotada."""
+async def analizar(
+    imagen: UploadFile = File(...),
+    conf: float = Form(DEFAULT_CONF),
+) -> JSONResponse:
+    """Recibe una imagen, la analiza y devuelve el reporte + imagen anotada.
+
+    ``conf`` es el umbral de confianza (sensibilidad): valores mas bajos
+    detectan mas animales a costa de mas falsos positivos.
+    """
+    conf = min(max(float(conf), CONF_MIN), CONF_MAX)
     suffix = Path(imagen.filename or "").suffix.lower()
     if suffix not in ALLOWED_SUFFIXES:
         logger.warning('Archivo rechazado por formato no valido: "%s"', imagen.filename)
@@ -112,11 +129,12 @@ async def analizar(imagen: UploadFile = File(...)) -> JSONResponse:
     UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     destino = UPLOADS_DIR / f"{uuid.uuid4().hex}{suffix}"
     destino.write_bytes(await imagen.read())
-    logger.info('Imagen recibida desde la interfaz web: "%s" -> "%s"',
-                imagen.filename, destino)
+    logger.info('Imagen recibida desde la interfaz web: "%s" -> "%s" (conf=%.2f)',
+                imagen.filename, destino, conf)
 
     try:
-        detecciones = detect.analyze_image(destino)
+        cfg = replace(config.DEFAULT_CONFIG, conf=conf)
+        detecciones = detect.analyze_image(destino, cfg=cfg)
         anotada = detect.draw_detections(destino, detecciones)
     except Exception as exc:  # noqa: BLE001 - se reporta al navegador
         logger.error("Fallo el analisis de la imagen subida: %s", exc, exc_info=True)
@@ -131,6 +149,7 @@ async def analizar(imagen: UploadFile = File(...)) -> JSONResponse:
     return JSONResponse(
         content={
             "archivo": imagen.filename,
+            "conf": round(conf, 2),
             "total": len(detecciones),
             "modelo_entrenado": detect.has_trained_model(),
             "detecciones": [_serializar(d) for d in detecciones],
